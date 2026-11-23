@@ -1,0 +1,22 @@
+
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and runtime caches
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Temporary test and inspection scripts
+scratch/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.idea/

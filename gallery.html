@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentary Gallery - ABE | University of Uyo</title>
+    <link rel="icon" href="assets/images/logo.jpg">
+        <!-- Google Fonts & Material Symbols (Preloaded & Combined for Zero Render-Blocking) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+            rel="stylesheet">
+    </noscript>
+    <!-- Dedicated Page Stylesheet -->
+    <link rel="stylesheet" href="css/gallery/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/search.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="css/search.css">
+        <style>
+            .fh-scroll-section:not(.fh-fade-in-down) {
+                opacity: 1 !important;
+            }
+        </style>
+    </noscript>
+    <link rel="icon" href="assets/images/logo.jpg">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="site-header">
+        <div class="header-container">
+            <!-- Left: Branding -->
+            <div class="header-branding">
+                <img src="assets/images/logo.jpg" alt="ABE Uniuyo Emblem" class="identity-emblem" width="48" height="48" fetchpriority="high">
+                <div class="identity-titles">
+                    <span class="dept-name">NIAESB UNIUYO CHAPTER</span>
+                    <span class="faculty-name">Faculty of Engineering | University of Uyo</span>
+                </div>
+            </div>
+            <!-- Center: Navigation -->
+            <nav class="primary-nav" aria-label="Main Navigation">
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="nav-container">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="programmes.html" class="nav-link">Programmes</a>
+                    <a href="staff.html" class="nav-link">Staff</a>
+                    <a href="research.html" class="nav-link">Research</a>
+                    <a href="students.html" class="nav-link">Students</a>
+                    <a href="library.html" class="nav-link">Library</a>
+                    <a href="news.html" class="nav-link">News &amp; Events</a>
+                    <a href="gallery.html" class="nav-link active" aria-current="page">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+            </nav>
+            <!-- Right: User Actions -->
+            <div class="header-actions">
+                <a href="login.html" class="header-action-link">Login</a>
+                <a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer"
+                    class="header-action-link">Student Portal</a>
+                <button type="button" class="header-action-link search-btn" id="siteSearchBtn"
+                    aria-label="Open website search">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero / Introduction Header -->
+        <section class="gallery-intro-section" aria-label="Gallery Introduction">
+            <div class="gallery-intro-header">
+                <div>
+                    <div class="archive-tagline-row">
+                        <span class="archive-accent-line"></span>
+                        <span class="archive-eyebrow-text">Visual Archive</span>
+                    </div>
+                    <h1 class="gallery-main-title fh-intro">Documentary Gallery</h1>
+                    <p class="gallery-main-desc">
+                        An intimate chronicle of fieldwork, laboratory discovery, machinery testing, and student life
+                        within the Department of Agricultural and Biosystems Engineering, University of Uyo.
+                    </p>
+                </div>
+                <div class="view-indicator-pill">
+                    <span class="view-indicator-label">Filter Archive:</span>
+                    <div class="view-indicator-badge">
+                        <span class="material-symbols-outlined" style="font-size: 1.125rem;">filter_list</span>
+                        <span>Category View</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Tabs -->
+            <div class="filter-tabs-row" id="gallery-filters">
+                <button type="button" class="gallery-filter-btn active" data-filter="all">All Archives</button>
+                <button type="button" class="gallery-filter-btn" data-filter="laboratories">Laboratories</button>
+                <button type="button" class="gallery-filter-btn" data-filter="fieldwork">Fieldwork</button>
+                <button type="button" class="gallery-filter-btn" data-filter="workshops">Workshops & Machinery</button>
+                <button type="button" class="gallery-filter-btn" data-filter="students">Student Life & NIAESB</button>
+            </div>
+        </section>
+
+        <!-- Gallery Grid Section (Sophisticated Asymmetric Editorial Grid) -->
+        <section class="gallery-grid-section" aria-label="Documentary Gallery Visual Grid">
+            <div class="gallery-grid" id="gallery-grid">
+
+                <!-- Item 1: Farm Machinery & Tractor Testing Unit -->
+                <article class="gallery-item" data-category="workshops">
+                    <div class="gallery-img-box">
+                        <img class="gallery-img" width="600" height="450" loading="lazy" decoding="async"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4ADPci65UJJN2xefzUuKXZPYVPzrKa90HVx3SV5JL6hddOL2ZVrtvMGxyX02x_2P26EYHIN6AHdNTb4YpRya1o5dTyNagonm8fAYW_S0QAvchp1jpcMIWPSxu78zh65iBrrrPLOpJQWhDHKTIEv-n-shiN1XNXI09c5zuX4DYpMYRIHLKfEcFP4f6jgHeSBLkj5vDXO69MK_qvgEaFZUq00Xexx3HTWzUtVboXxhd7TiKY4V3KIZSVg"
+                            alt="Agricultural engineering students and technicians conducting stress and performance testing on a heavy-duty tractor at the University of Uyo testing grounds under golden afternoon sunlight.">
+                        <span class="gallery-badge">Workshops & Machinery</span>
+                        <div class="gallery-hover-overlay">
+                            <span class="zoom-circle-btn">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="gallery-content-box">
+                        <div>
+                            <span class="gallery-fig-label">Fig. 01 — Tractor Testing Ground</span>
+                            <h3 class="gallery-item-title">Farm Machinery & Tractor Performance Analysis</h3>
+                            <p class="gallery-item-desc">Rigorous evaluation of tractive efficiency, drawbar power, and
+                                fuel consumption metrics conducted by final-year undergraduates.</p>
+                        </div>
+                        <div class="gallery-item-footer">
+                            <span>October 2024</span>
+                            <span class="gallery-specs-link">View Caption & Specs <span
+                                    class="material-symbols-outlined"
+                                    style="font-size: 0.875rem;">arrow_forward</span></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 2: Soil & Water Fieldwork -->
+                <article class="gallery-item" data-category="fieldwork">
+                    <div class="gallery-img-box">
+                        <img class="gallery-img" width="600" height="450" loading="lazy" decoding="async"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpuscdZWwGwrexW7DEXqm7sfFtbP1btOV_HgQ-aJ2bjgI5yBdToqb7C7HOUfNkoSkJbk7-k09HVcesivXIVFfuVQFpYVhYIIxTptWQya8kg3SMVPTp7a_BRtQ5QFO9uaDxdi62CSpLltLKMf6zfQ0ashNE787JD9CdIEONvolRkrpuIzLUuo-_6PshYlBSYJOWMdUdzrEIOdU2JLRp0U05G7BluzMJjfnlfEPVK4H4zboJX1t1QRBpmQ"
+                            alt="Researchers and students taking core soil samples and measuring water infiltration rates in an expansive Akwa Ibom agricultural test farm.">
+                        <span class="gallery-badge">Fieldwork</span>
+                        <div class="gallery-hover-overlay">
+                            <span class="zoom-circle-btn">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="gallery-content-box">
+                        <div>
+                            <span class="gallery-fig-label">Fig. 02 — Akwa Ibom Farmland</span>
+                            <h3 class="gallery-item-title">Soil & Water Conservation Fieldwork</h3>
+                            <p class="gallery-item-desc">Hydrological data collection and watershed management
+                                practicals assessing erosion control structures in tropical rain belt conditions.</p>
+                        </div>
+                        <div class="gallery-item-footer">
+                            <span>September 2024</span>
+                            <span class="gallery-specs-link">View Caption & Specs <span
+                                    class="material-symbols-outlined"
+                                    style="font-size: 0.875rem;">arrow_forward</span></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 3: Food Processing Laboratory -->
+                <article class="gallery-item" data-category="laboratories">
+                    <div class="gallery-img-box">
+                        <img class="gallery-img" width="600" height="450" loading="lazy" decoding="async"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4fiASOaYTJGVn12kxO8Mzbx9f09Tqm0xMRN4GYjgkynqhcZwbusf9bthPbpBKPwpO3ob2iqBvNBuzMAy694EZ1W8TtJmZXjh0_rGAzfUICmlCQmfn7daKjMJD0v7yhlpX3ayKY6qiWylld8vOqCCFKKqJcq1b0_MtL4Ke3ytR9e7yIcAYVJPS9cAU-fjUsAIYHb05JnwKIZGPJZs7cSRsX1INLL5gonIWBu4ODyyxMRVH3DNhLJo_Ag"
+                            alt="Close-up documentary shot inside the Food Processing and Bioprocess Laboratory, showing students in white coats monitoring automated grain drying and moisture content analysis equipment.">
+                        <span class="gallery-badge">Laboratories</span>
+                        <div class="gallery-hover-overlay">
+                            <span class="zoom-circle-btn">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="gallery-content-box">
+                        <div>
+                            <span class="gallery-fig-label">Fig. 03 — Bioprocess Lab</span>
+                            <h3 class="gallery-item-title">Food Processing & Bioprocess Experiments</h3>
+                            <p class="gallery-item-desc">Graduate research sessions examining thermal kinetics and
+                                rheological properties of indigenous agricultural produce.</p>
+                        </div>
+                        <div class="gallery-item-footer">
+                            <span>August 2024</span>
+                            <span class="gallery-specs-link">View Caption & Specs <span
+                                    class="material-symbols-outlined"
+                                    style="font-size: 0.875rem;">arrow_forward</span></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 4: Engineering Workshop & Fabrication -->
+                <article class="gallery-item" data-category="workshops">
+                    <div class="gallery-img-box">
+                        <img class="gallery-img" width="600" height="450" loading="lazy" decoding="async"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJk0AKn2-XEB5r7lN51g-ii5Hfph_XrcDNox-TWWAUPcuhtHqERMLZs-4B3Pmfv1JIe433hmbqM2fCj2KuQvNY5yxBUDUUggWC6X7jNXkGqT-FRlS9wQ3jC9uQTPbg6n2z8CEpxZjV5HCml4Z2IQo5YT7XAqd2nrbJ6dj82VrIA4t9uOGJpZKRal3Sj4pzeUQyNUaIJYYyynEr55UJOj9IuSD8QBABgVht6Q1QzMmBl5AfDdjCF01ulQ"
+                            alt="Engineering students operating arc welding equipment and lathe machines in the main departmental fabrication workshop.">
+                        <span class="gallery-badge">Workshops & Machinery</span>
+                        <div class="gallery-hover-overlay">
+                            <span class="zoom-circle-btn">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="gallery-content-box">
+                        <div>
+                            <span class="gallery-fig-label">Fig. 04 — Central Workshop</span>
+                            <h3 class="gallery-item-title">Engineering Workshop & Fabrication Projects</h3>
+                            <p class="gallery-item-desc">Design and prototyping of local cassava threshing machines and
+                                multi-crop threshers by final year project groups.</p>
+                        </div>
+                        <div class="gallery-item-footer">
+                            <span>July 2024</span>
+                            <span class="gallery-specs-link">View Caption & Specs <span
+                                    class="material-symbols-outlined"
+                                    style="font-size: 0.875rem;">arrow_forward</span></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 5: NIAESB Student Chapter Convention -->
+                <article class="gallery-item" data-category="students">
+                    <div class="gallery-img-box">
+                        <img class="gallery-img" width="600" height="450" loading="lazy" decoding="async"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy5y4JN0DCmL5WsO9TLNbTHJXL1BbXLZkF65ZXe--daq7bWy2GwwKx_lGVHiKi2s4P3FS9IA6NmDOrkVAfrkZBLM7-IYAGAcPpOy7QGgHT7m3UZBoDC13VIu0YmpvqDlkwgVMpEUti7ICW5rt6kCKvv-dVilqrvCzi6zQEB5yOyVrFNZy681S12tXNsaClYnxZpw4vBqeIekJZnDatU85nwsnf8W_QGwojmKru94Ku1SkQh8FGaIKAxQ"
+                            alt="Nigerian Institution of Agricultural Engineers Students Branch (NIAESB) Uniuyo chapter members posing proudly with their innovative solar-powered irrigation prototype at an annual engineering convention.">
+                        <span class="gallery-badge">Student Life & NIAESB</span>
+                        <div class="gallery-hover-overlay">
+                            <span class="zoom-circle-btn">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="gallery-content-box">
+                        <div>
+                            <span class="gallery-fig-label">Fig. 05 — NIAESB Convention</span>
+                            <h3 class="gallery-item-title">NIAESB Student Chapter Conventions & Field Visits</h3>
+                            <p class="gallery-item-desc">Annual regional assembly showcasing student design
+                                competitions, technical paper presentations, and industry networking.</p>
+                        </div>
+                        <div class="gallery-item-footer">
+                            <span>June 2024</span>
+                            <span class="gallery-specs-link">View Caption & Specs <span
+                                    class="material-symbols-outlined"
+                                    style="font-size: 0.875rem;">arrow_forward</span></span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 6: Irrigation & Drainage Field Unit -->
+                <article class="gallery-item" data-category="fieldwork">
+                    <div class="gallery-img-box">
+                        <img class="gallery-img" width="600" height="450" loading="lazy" decoding="async"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmWjmk7WxO83v2OILc0hRqGJDq1SCXmVyNGme6nUF8WzDr6cmM-sDlz3cvR7RkkzPThmoROZsWsBKznwG9A-bFnvwG5ttv-WQJ9Rx168A8Te9kXzV3mfJKHElYHoDynehNzOSyzqSuuiiuIq5JLf-1knuR-HpmOinfjbhQj_I3AMkq0p_dfg9mMymf0sKnKwx1IBfHiPaBvKrqmQHPOZIWlSDkq6HmrRUxJGwvB1yWC3ZXSNM9iDz8Pg"
+                            alt="Engineering students setting up drip irrigation manifolds and flow meters in a demonstration vegetable plot at the University teaching and research farm.">
+                        <span class="gallery-badge">Fieldwork</span>
+                        <div class="gallery-hover-overlay">
+                            <span class="zoom-circle-btn">
+                                <span class="material-symbols-outlined">zoom_in</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="gallery-content-box">
+                        <div>
+                            <span class="gallery-fig-label">Fig. 06 — Irrigation Unit</span>
+                            <h3 class="gallery-item-title">Precision Irrigation & Drainage Practical Session</h3>
+                            <p class="gallery-item-desc">Hands-on calibration of micro-irrigation systems and assessment
+                                of water use efficiency for sustainable horticulture.</p>
+                        </div>
+                        <div class="gallery-item-footer">
+                            <span>May 2024</span>
+                            <span class="gallery-specs-link">View Caption & Specs <span
+                                    class="material-symbols-outlined"
+                                    style="font-size: 0.875rem;">arrow_forward</span></span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- Lightbox Modal (Interactive via JS) -->
+        <div class="lightbox-backdrop" id="lightbox-modal">
+            <div class="lightbox-modal-card">
+                <button type="button" class="lightbox-close-corner" id="lightbox-close" aria-label="Close dialog">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+                <div class="lightbox-modal-grid">
+                    <!-- Modal Image -->
+                    <div class="lightbox-img-wrapper">
+                        <img class="lightbox-active-img" id="lightbox-img"
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcgp_JuKFz2D1Gw33bbACB_dnqY4U90aXY8HTbYNn8_EnM1b6zZf24eIP0uhUYXX_uAC5dLYxCGDgtBlb9dlfort0vGLwe8BqHIQ1i7J5PhSbTcsTTZMAAWTDJXzYrEX-SnG2zEmfL9TtrImj8ke2e9FoEveEBNcEh98dHPI3mi9dx3NHRwlzsbZxxARePB48f_L3jumF_GfOMHwyruFcs73EJtJtTDjokaLmOAmDw5G_8Is_SvFDcWw"
+                            alt="Enlarged documentary archival photograph from the Department of Agricultural and Biosystems Engineering, University of Uyo.">
+                    </div>
+                    <!-- Modal Content & Caption Details -->
+                    <div class="lightbox-info-pane">
+                        <div>
+                            <div class="lightbox-badge-row">
+                                <span class="lightbox-cat-badge" id="lightbox-category">Category</span>
+                                <span class="lightbox-date-txt" id="lightbox-date">Date</span>
+                            </div>
+                            <h2 class="lightbox-dialog-title" id="lightbox-title">Title</h2>
+                            <div class="lightbox-gold-stripe"></div>
+                            <p class="lightbox-dialog-desc" id="lightbox-desc">Detailed documentary description goes
+                                here, providing scholarly and contextual background on the equipment, research goals,
+                                and participants involved in the session.</p>
+                        </div>
+                        <div class="lightbox-dialog-footer">
+                            <div class="lightbox-ref-row">
+                                <span>Departmental Archive Ref:</span>
+                                <span class="lightbox-ref-code" id="lightbox-ref">ABE-UNIUYO-ARCH-2024</span>
+                            </div>
+                            <div class="lightbox-actions-row">
+                                <button type="button" class="lightbox-download-btn">
+                                    <span class="material-symbols-outlined" style="font-size: 1.125rem;">download</span>
+                                    Download High-Res
+                                </button>
+                                <button type="button" class="lightbox-dismiss-btn" id="lightbox-close-btn">
+                                    Close
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>About ABE Uniuyo</h3>
+                    <p>Town Campus, P.M.B. 1017, Uyo, Akwa Ibom State, Nigeria.</p>
+                    <p>Email: abe@uniuyo.edu.ng</p>
+                    <p>Phone: +234 800 000 0000</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Accreditation</h3>
+                    <p>Fully accredited by the Council for the Regulation of Engineering in Nigeria (COREN) and National
+                        Universities Commission (NUC).</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer">Main
+                                Portal</a></li>
+                        <li><a href="#">Staff Portal</a></li>
+                        <li><a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer">Student
+                                Portal</a></li>
+                        <li><a href="students.html">NIAESB Student Branch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to department updates and research bulletins.</p>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2024 Department of Agricultural and Biosystems Engineering, University of Uyo. All rights
+                reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation Toggle Script -->
+    <script>
+        (() => {
+            const nav = document.querySelector(".primary-nav");
+            const toggle = document.querySelector(".nav-toggle");
+            if (!nav || !toggle) return;
+
+            const icon = toggle.querySelector(".material-symbols-outlined");
+            const container = nav.querySelector(".nav-container");
+
+            const setMenuOpen = (open) => {
+                nav.classList.toggle("is-open", open);
+                if (container) {
+                    container.classList.toggle("is-open", open);
+                }
+                toggle.setAttribute("aria-expanded", String(open));
+                if (icon) {
+                    icon.textContent = open ? "close" : "menu";
+                }
+            };
+
+            toggle.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const isOpen = !nav.classList.contains("is-open");
+                setMenuOpen(isOpen);
+            });
+
+            nav.querySelectorAll(".nav-link").forEach((link) => {
+                link.addEventListener("click", () => {
+                    setMenuOpen(false);
+                });
+            });
+
+            document.addEventListener("click", (e) => {
+                if (nav.classList.contains("is-open") && !nav.contains(e.target)) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && nav.classList.contains("is-open")) {
+                    setMenuOpen(false);
+                    toggle.focus();
+                }
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 900 && nav.classList.contains("is-open")) {
+                    setMenuOpen(false);
+                }
+            });
+        })();
+    </script>
+
+    <!-- Client-side Interactive Filter & Lightbox Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterButtons = document.querySelectorAll('#gallery-filters button');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            const modal = document.getElementById('lightbox-modal');
+            const closeBtn = document.getElementById('lightbox-close');
+            const closeBtnFooter = document.getElementById('lightbox-close-btn');
+
+            const modalImg = document.getElementById('lightbox-img');
+            const modalCategory = document.getElementById('lightbox-category');
+            const modalDate = document.getElementById('lightbox-date');
+            const modalTitle = document.getElementById('lightbox-title');
+            const modalDesc = document.getElementById('lightbox-desc');
+            const modalRef = document.getElementById('lightbox-ref');
+
+            // Category Filter Logic
+            filterButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const filter = btn.getAttribute('data-filter');
+
+                    galleryItems.forEach(item => {
+                        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                            item.style.display = 'flex';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Lightbox Modal Logic
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => {
+                    const img = item.querySelector('img');
+                    const category = item.querySelector('.gallery-badge').textContent;
+                    const title = item.querySelector('.gallery-item-title').textContent;
+                    const desc = item.querySelector('.gallery-item-desc').textContent;
+                    const date = item.querySelector('.gallery-item-footer span:first-child')?.textContent || '2024';
+
+                    modalImg.src = img.src;
+                    modalImg.alt = img.alt;
+                    modalCategory.textContent = category;
+                    modalTitle.textContent = title;
+                    modalDesc.textContent = desc + " This image forms part of the permanent visual repository maintained by the Department of Agricultural and Biosystems Engineering at the University of Uyo.";
+                    modalDate.textContent = date;
+                    modalRef.textContent = `ABE-UNIUYO-ARCH-2024-0${index + 1}`;
+
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+
+            const closeModal = () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            };
+
+            closeBtn.addEventListener('click', closeModal);
+            closeBtnFooter.addEventListener('click', closeModal);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modal.classList.contains('active')) {
+                    closeModal();
+                }
+            });
+        });
+    </script>
+
+    <!-- GSAP 3 Core & ScrollTrigger Plugin -->
+    <script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <!-- Central Reusable Animation Controller -->
+    <script src="js/animations.js"></script>
+
+    <script src="js/transitions.js" defer></script>
+    <script src="js/search.js" defer></script>
+</body>
+
+</html>

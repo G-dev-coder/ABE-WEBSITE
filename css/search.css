@@ -1,0 +1,271 @@
+/**
+ * ============================================================================
+ * ABE UNIUYO - WEBSITE SEARCH INTERFACE STYLES (css/search.css)
+ * Stitch Academic Editorial Design System
+ * ============================================================================
+ */
+
+/* Modal Backdrop */
+.site-search-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4rem 1rem 2rem;
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.site-search-modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.site-search-modal[hidden] {
+  display: none !important;
+}
+
+.search-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(1, 45, 29, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1;
+}
+
+/* Modal Dialog Box */
+.search-modal-dialog {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 640px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(1, 45, 29, 0.12);
+  overflow: hidden;
+  transform: translateY(-12px) scale(0.98);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.site-search-modal.is-open .search-modal-dialog {
+  transform: translateY(0) scale(1);
+}
+
+/* Search Input Header */
+.search-modal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+  border-bottom: 1px solid rgba(1, 45, 29, 0.1);
+}
+
+.search-modal-icon {
+  color: #1b4332;
+  font-size: 24px;
+  flex-shrink: 0;
+}
+
+.search-modal-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 1.05rem;
+  color: #1a1c1a;
+  background: transparent;
+  padding: 0.25rem 0;
+}
+
+.search-modal-input::placeholder {
+  color: #737973;
+  font-size: 0.95rem;
+}
+
+.search-modal-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: rgba(1, 45, 29, 0.05);
+  border-radius: 6px;
+  color: #1b4332;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  flex-shrink: 0;
+}
+
+.search-modal-close:hover {
+  background: rgba(1, 45, 29, 0.12);
+  color: #974818;
+}
+
+/* Modal Body */
+.search-modal-body {
+  padding: 0.85rem 1.25rem 1.25rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  background: #faf9f6;
+}
+
+.search-hints-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+  padding: 0 0.25rem;
+  font-size: 0.75rem;
+  color: #555c55;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.search-hint-badge {
+  color: #1b4332;
+}
+
+.search-shortcut-hint strong {
+  background: rgba(1, 45, 29, 0.08);
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  color: #1b4332;
+}
+
+/* Results List */
+.search-results-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.search-result-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: 8px;
+  text-decoration: none;
+  background: #ffffff;
+  border: 1px solid rgba(1, 45, 29, 0.06);
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+}
+
+.search-result-item:hover,
+.search-result-item.is-selected {
+  background: #f0f7f3;
+  border-color: #1b4332;
+  transform: translateX(2px);
+}
+
+.search-result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.search-result-title {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #012d1d;
+  line-height: 1.3;
+}
+
+.search-result-item:hover .search-result-title,
+.search-result-item.is-selected .search-result-title {
+  color: #1b4332;
+}
+
+.search-result-desc {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.8rem;
+  color: #555c55;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+.search-result-badge {
+  align-self: flex-start;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: rgba(1, 45, 29, 0.08);
+  color: #1b4332;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.search-result-item:hover .search-result-badge,
+.search-result-item.is-selected .search-result-badge {
+  background: #1b4332;
+  color: #ffffff;
+}
+
+/* Empty State */
+.search-no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: #737973;
+}
+
+.search-no-results .material-symbols-outlined {
+  font-size: 40px;
+  margin-bottom: 0.5rem;
+  color: #974818;
+}
+
+.search-no-results p {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.search-no-results.hidden {
+  display: none !important;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 600px) {
+  .site-search-modal {
+    padding: 1.5rem 0.75rem 1rem;
+  }
+
+  .search-modal-dialog {
+    max-height: 85vh;
+  }
+
+  .search-modal-header {
+    padding: 0.85rem 1rem;
+  }
+
+  .search-modal-input {
+    font-size: 0.95rem;
+  }
+
+  .search-result-title {
+    font-size: 0.95rem;
+  }
+
+  .search-result-desc {
+    font-size: 0.75rem;
+  }
+}
+

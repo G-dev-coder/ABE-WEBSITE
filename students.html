@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Students & NIAESB - Department of Agricultural and Biosystems Engineering | University of Uyo</title>
+    <!-- Google Fonts & Material Symbols (Preloaded & Combined for Zero Render-Blocking) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+            rel="stylesheet">
+    </noscript>
+    <!-- Dedicated Page Stylesheet -->
+    <link rel="stylesheet" href="css/students/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/search.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="css/search.css">
+        <style>
+            .fh-scroll-section:not(.fh-fade-in-down) {
+                opacity: 1 !important;
+            }
+        </style>
+    </noscript>
+    <link rel="icon" href="assets/images/logo.jpg">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="site-header">
+        <!-- Unified Header Bar -->
+        <div class="header-container">
+            <!-- Left: Branding -->
+            <div class="header-branding">
+                <img src="assets/images/logo.jpg" alt="ABE Uniuyo Emblem" class="identity-emblem" width="48" height="48"
+                    fetchpriority="high">
+                <div class="identity-titles">
+                    <span class="dept-name">NIAESB UNIUYO CHAPTER</span>
+                    <span class="faculty-name">Faculty of Engineering | University of Uyo</span>
+                </div>
+            </div>
+            <!-- Center: Navigation -->
+            <nav class="primary-nav" aria-label="Main Navigation">
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="nav-container">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="programmes.html" class="nav-link">Programmes</a>
+                    <a href="staff.html" class="nav-link">Staff</a>
+                    <a href="research.html" class="nav-link">Research</a>
+                    <a href="students.html" class="nav-link active" aria-current="page">Students</a>
+                    <a href="library.html" class="nav-link">Library</a>
+                    <a href="news.html" class="nav-link">News &amp; Events</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+            </nav>
+            <!-- Right: User Actions -->
+            <div class="header-actions">
+                <a href="login.html" class="header-action-link">Login</a>
+                <a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer"
+                    class="header-action-link">Student Portal</a>
+                <button type="button" class="header-action-link search-btn" id="siteSearchBtn"
+                    aria-label="Open website search">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero / Header intro -->
+        <section class="students-hero" aria-label="Students and NIAESB Hero">
+            <div class="students-hero-grid">
+                <div>
+                    <div class="hero-tag-badge">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">groups</span>
+                        <span>Student Life & NIAESB Chapter</span>
+                    </div>
+                    <h1 class="students-hero-title fh-intro">
+                        Cultivating Engineering Excellence & Field Innovation
+                    </h1>
+                    <p class="students-hero-lead">
+                        Welcome to the vibrant student community of the Department of Agricultural and Biosystems
+                        Engineering at the University of Uyo. Home to the premier Nigerian Institution of Agricultural
+                        Engineers Student Branch (NIAESB).
+                    </p>
+                    <div class="hero-btn-row">
+                        <a class="hero-btn-dark fh-button-one" href="#niaesb-section">Explore NIAESB Chapter</a>
+                        <a class="hero-btn-light fh-button-two" href="#resources-section">Student Resources & Timetables</a>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="hero-featured-box fh-fade-in-right">
+                        <div class="hero-tractor-img"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCfOs61fE9RcS_Csz5gD0fOw0CVF9-wfwC9Q4nYVk8CsEQsZ3I2AA9HPkWFcLUd9Iao1gZF3rgp9AMy6C6t9_m2kimnt22KsbI_Q8UJe5buEFo9ibtBRhwWRFk5_dHaxDoMhxF7I1tAUM4aB_Jgi9hnQJlXpIDlzEKzzzQ4tTqRMJlE0QRUklkAt5EiQmVWBf8GMOgOvlp4gOtd_g6HrGsAwMZbjIAOc0Th6gXF8DhGtU8upkub33JOCA');"
+                            role="img" aria-label="Engineering students beside tractor"></div>
+                        <div class="hero-event-overlay">
+                            <span class="event-overlay-badge">Featured Event</span>
+                            <p class="event-overlay-title">Annual Tractor Driving & Field Calibration Competition 2024
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Dashboard & Academic Portal (Authenticated & Preview) -->
+        <section class="student-dashboard-section" id="student-dashboard" aria-label="Student Academic Dashboard">
+            <div class="advising-container">
+                <div class="advising-header">
+                    <div>
+                        <span class="section-eyebrow-sec">STUDENT PORTAL &amp; DASHBOARD</span>
+                        <h2 class="advising-title">Undergraduate Academic Dashboard</h2>
+                    </div>
+                    <div style="display: flex; gap: 0.75rem; align-items: center;">
+                        <button type="button" class="btn-sync-dashboard" id="btnSyncDashboard" aria-label="Sync portal records and test skeleton state">
+                            <span class="material-symbols-outlined" style="font-size: 1.1rem;">sync</span>
+                            <span>Sync Records</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1. SKELETON LOADING STATE (Active while retrieving student records) -->
+                <div class="dashboard-skeleton-wrap" id="dashboardSkeleton" aria-live="polite">
+                    <!-- Profile Header Skeleton -->
+                    <div class="dashboard-skeleton-profile">
+                        <div class="skeleton skeleton-avatar"></div>
+                        <div style="flex-grow: 1;">
+                            <div class="skeleton skeleton-title" style="width: 220px; height: 22px;"></div>
+                            <div class="skeleton skeleton-text" style="width: 160px; height: 14px; margin-bottom: 0;"></div>
+                        </div>
+                        <div class="skeleton skeleton-badge" style="width: 90px; height: 26px;"></div>
+                    </div>
+
+                    <!-- Statistics Cards Skeletons -->
+                    <div class="dashboard-skeleton-stats">
+                        <div class="dashboard-skeleton-stat-card">
+                            <div class="skeleton skeleton-title" style="width: 60px; height: 28px; margin-bottom: 4px;"></div>
+                            <div class="skeleton skeleton-text" style="width: 120px; height: 12px; margin-bottom: 0;"></div>
+                        </div>
+                        <div class="dashboard-skeleton-stat-card">
+                            <div class="skeleton skeleton-title" style="width: 75px; height: 28px; margin-bottom: 4px;"></div>
+                            <div class="skeleton skeleton-text" style="width: 130px; height: 12px; margin-bottom: 0;"></div>
+                        </div>
+                        <div class="dashboard-skeleton-stat-card">
+                            <div class="skeleton skeleton-title" style="width: 90px; height: 28px; margin-bottom: 4px;"></div>
+                            <div class="skeleton skeleton-text" style="width: 110px; height: 12px; margin-bottom: 0;"></div>
+                        </div>
+                        <div class="dashboard-skeleton-stat-card">
+                            <div class="skeleton skeleton-title" style="width: 50px; height: 28px; margin-bottom: 4px;"></div>
+                            <div class="skeleton skeleton-text" style="width: 115px; height: 12px; margin-bottom: 0;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Main Grid Skeletons (Cards & Notifications) -->
+                    <div class="dashboard-skeleton-grid">
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div class="skeleton-card" style="height: 120px;">
+                                <div class="skeleton skeleton-title" style="width: 180px; height: 20px;"></div>
+                                <div class="skeleton skeleton-text w-100"></div>
+                                <div class="skeleton skeleton-text w-65"></div>
+                            </div>
+                            <div class="skeleton-card" style="height: 120px;">
+                                <div class="skeleton skeleton-title" style="width: 160px; height: 20px;"></div>
+                                <div class="skeleton skeleton-text w-100"></div>
+                                <div class="skeleton skeleton-text w-50"></div>
+                            </div>
+                        </div>
+                        <div class="skeleton-card" style="height: 256px;">
+                            <div class="skeleton skeleton-title" style="width: 130px; height: 20px; margin-bottom: 1rem;"></div>
+                            <div style="display: flex; flex-direction: column; gap: 0.85rem;">
+                                <div>
+                                    <div class="skeleton skeleton-text w-85" style="height: 14px;"></div>
+                                    <div class="skeleton skeleton-text w-35" style="height: 11px;"></div>
+                                </div>
+                                <div>
+                                    <div class="skeleton skeleton-text w-75" style="height: 14px;"></div>
+                                    <div class="skeleton skeleton-text w-50" style="height: 11px;"></div>
+                                </div>
+                                <div>
+                                    <div class="skeleton skeleton-text w-65" style="height: 14px;"></div>
+                                    <div class="skeleton skeleton-text w-35" style="height: 11px;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. POPULATED DATA STATE (Rendered immediately after data is retrieved) -->
+                <div class="dashboard-loaded-wrap" id="dashboardContent" style="display: none;">
+                    <!-- Real Profile Header -->
+                    <div class="student-profile-banner">
+                        <div class="student-avatar-box">
+                            <span class="material-symbols-outlined" style="font-size: 2rem;">person</span>
+                        </div>
+                        <div class="student-profile-info">
+                            <h3 class="student-name-text" id="dashStudentName">Samuel Okon Udeme</h3>
+                            <p class="student-reg-text"><span id="dashStudentReg">19/EG/AG/045</span> • <span id="dashStudentLevel">400 Level</span> • B.Eng Agricultural &amp; Biosystems Engineering</p>
+                        </div>
+                        <div class="student-status-badge">
+                            <span class="material-symbols-outlined" style="font-size: 1rem;">verified</span>
+                            <span>Active Standing</span>
+                        </div>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="dashboard-stats-grid">
+                        <div class="dash-stat-card">
+                            <span class="dash-stat-number">21</span>
+                            <span class="dash-stat-label">Registered Credit Units</span>
+                        </div>
+                        <div class="dash-stat-card">
+                            <span class="dash-stat-number">34 Files</span>
+                            <span class="dash-stat-label">Verified Materials Downloaded</span>
+                        </div>
+                        <div class="dash-stat-card">
+                            <span class="dash-stat-number">Stage II</span>
+                            <span class="dash-stat-label">SIWES Industry Placement</span>
+                        </div>
+                        <div class="dash-stat-card">
+                            <span class="dash-stat-number">100%</span>
+                            <span class="dash-stat-label">Digital Library Clearance</span>
+                        </div>
+                    </div>
+
+                    <!-- Dashboard Main Grid (Cards & Notifications) -->
+                    <div class="dashboard-main-grid">
+                        <div class="dashboard-cards-col">
+                            <div class="dash-action-card">
+                                <div class="dash-card-icon-wrap">
+                                    <span class="material-symbols-outlined">menu_book</span>
+                                </div>
+                                <div>
+                                    <h4 class="dash-card-title">First Semester Course Enrollment</h4>
+                                    <p class="dash-card-desc">7 core courses registered including ABE 411, ABE 412 (Farm Power), and ABE 413 (Soil &amp; Water Conservation).</p>
+                                    <a href="library.html" class="dash-card-link">Explore Level 400 Materials <span class="material-symbols-outlined" style="font-size: 1rem;">arrow_forward</span></a>
+                                </div>
+                            </div>
+                            <div class="dash-action-card">
+                                <div class="dash-card-icon-wrap">
+                                    <span class="material-symbols-outlined">precision_manufacturing</span>
+                                </div>
+                                <div>
+                                    <h4 class="dash-card-title">Laboratory &amp; Workshop Practicals</h4>
+                                    <p class="dash-card-desc">Scheduled sessions at Farm Machinery Testing Center &amp; Food Process Engineering Lab every Wednesday at 10:00 AM.</p>
+                                    <a href="research.html" class="dash-card-link">View Lab Timetable <span class="material-symbols-outlined" style="font-size: 1rem;">arrow_forward</span></a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Department Notifications Column -->
+                        <div class="dash-notifications-card">
+                            <div class="dash-notif-header">
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    <span class="material-symbols-outlined" style="color: var(--secondary); font-size: 1.25rem;">notifications_active</span>
+                                    <h4 style="margin: 0; font-family: var(--font-headline); font-size: 1.15rem;">Live Bulletins</h4>
+                                </div>
+                                <span class="notif-count-badge">3 New</span>
+                            </div>
+                            <div class="notif-items-list">
+                                <div class="notif-item">
+                                    <span class="notif-dot"></span>
+                                    <div>
+                                        <p class="notif-title">SIWES Logbook Defense Orientation</p>
+                                        <span class="notif-time">Today, 2:00 PM • Engr. Lecture Theatre</span>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <span class="notif-dot"></span>
+                                    <div>
+                                        <p class="notif-title">NIAESB Chapter National Symposia Registration</p>
+                                        <span class="notif-time">Early bird ends Nov 30, 2024</span>
+                                    </div>
+                                </div>
+                                <div class="notif-item">
+                                    <span class="notif-dot"></span>
+                                    <div>
+                                        <p class="notif-title">Digital Library Semester Archive Uploaded</p>
+                                        <span class="notif-time">Over 120 lecture notes updated</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Undergraduate Advising & Body -->
+        <section class="advising-section" aria-label="Undergraduate Advising">
+            <div class="advising-container">
+                <div class="advising-header">
+                    <div>
+                        <span class="section-eyebrow-sec">Academic Guidance</span>
+                        <h2 class="advising-title">Undergraduate Student Body & Advising</h2>
+                    </div>
+                    <p class="advising-lead">
+                        Every student is paired with a dedicated faculty advisor to guide course registration, academic
+                        progress, and career paths.
+                    </p>
+                </div>
+
+                <div class="advising-cards-grid">
+                    <div class="advising-card">
+                        <div>
+                            <div class="advising-icon-box">
+                                <span class="material-symbols-outlined">school</span>
+                            </div>
+                            <h3 class="advising-card-title">Academic Advising Units</h3>
+                            <p class="advising-card-text">
+                                Departmental office hours for academic counseling are held every Tuesday and Thursday
+                                between 2:00 PM and 4:00 PM. Consultations cover GPA tracking, prerequisite waivers, and
+                                graduation clearance.
+                            </p>
+                        </div>
+                        <div class="advising-card-footer">
+                            <span>Coordinator: Dr. E. Udoh</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </div>
+                    </div>
+
+                    <div class="advising-card">
+                        <div>
+                            <div class="advising-icon-box">
+                                <span class="material-symbols-outlined">engineering</span>
+                            </div>
+                            <h3 class="advising-card-title">Peer Mentorship Scheme</h3>
+                            <p class="advising-card-text">
+                                Senior undergraduate students (500 Level) mentor incoming freshers (100 Level) to ease
+                                the transition into rigorous engineering mathematics, drawing standards, and lab safety
+                                protocols.
+                            </p>
+                        </div>
+                        <div class="advising-card-footer">
+                            <span>Active Cohort: 2024/2025</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </div>
+                    </div>
+
+                    <div class="advising-card">
+                        <div>
+                            <div class="advising-icon-box">
+                                <span class="material-symbols-outlined">forum</span>
+                            </div>
+                            <h3 class="advising-card-title">Departmental Consultative Forum</h3>
+                            <p class="advising-card-text">
+                                Monthly open assemblies where student class representatives meet with the Head of
+                                Department to address laboratory facility needs, lecture scheduling, and welfare.
+                            </p>
+                        </div>
+                        <div class="advising-card-footer">
+                            <span>Next Meeting: Last Wed</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NIAESB Section -->
+        <section class="niaesb-section" id="niaesb-section" aria-label="NIAESB Student Branch">
+            <div class="niaesb-container">
+                <div class="niaesb-intro-grid">
+                    <div>
+                        <div class="niaesb-pill-badge">
+                            <span class="material-symbols-outlined" style="font-size: 16px;">agriculture</span>
+                            <span>NIAESB Uniuyo Chapter</span>
+                        </div>
+                        <h2 class="niaesb-title">
+                            Nigerian Institution of Agricultural Engineers Student Branch
+                        </h2>
+                        <p class="niaesb-lead">
+                            The NIAESB University of Uyo Chapter is the leading professional student body dedicated to
+                            advancing the practice and art of agricultural and biosystems engineering through hands-on
+                            projects, industry networking, and technical competitions.
+                        </p>
+                        <div class="niaesb-points-list">
+                            <div class="niaesb-point-item">
+                                <div class="point-check-circle">
+                                    <span class="material-symbols-outlined" style="font-size: 18px;">check</span>
+                                </div>
+                                <div>
+                                    <h4 class="point-title">Our Mission</h4>
+                                    <p class="point-desc">To bridge classroom theory with practical agro-industrial
+                                        applications by engaging students in mechanized farming design, soil-water
+                                        conservation projects, and food processing innovations.</p>
+                                </div>
+                            </div>
+                            <div class="niaesb-point-item">
+                                <div class="point-check-circle">
+                                    <span class="material-symbols-outlined" style="font-size: 18px;">check</span>
+                                </div>
+                                <div>
+                                    <h4 class="point-title">Professional Development</h4>
+                                    <p class="point-desc">Preparing student members for professional registration with
+                                        COREN and NIAE through accredited national conferences, paper presentations, and
+                                        workshops.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="niaesb-feature-img"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAVAoW0HtJwcu4GkqpeQ9-9mugn6omvspIg5x_sxRtEfs1kNILL4TtvdexE900BUuYKeHINmMRuOlfFCzT5yrF4gZkBKgDliYv_aDBO0da-Lw7g-NAmvvjsvdk-l_zhz7mRu-8qukSLJZU-t16fjjnGADbO-wZlOh--QHZ4PCAWTTOOb5EX1SWr-s26bITUdUCiFrYhH4gtlM3M1p2Z4VX2dXX5VyGEDarBC6kq56B8ASfOEnFBqhsQQA');"
+                            role="img" aria-label="NIAESB students around tractor engine"></div>
+                    </div>
+                </div>
+
+                <!-- Executive Committee Grid -->
+                <div style="display: flex; flex-direction: column; gap: 2rem; padding-top: 2.5rem;">
+                    <div class="exec-header-box">
+                        <span class="section-eyebrow-sec">Student Leadership</span>
+                        <h3 class="advising-title" style="margin-top: 0;">2024/2025 Executive Committee</h3>
+                        <p class="advising-lead" style="max-width: 100%;">Meet the dedicated student leaders driving the
+                            chapter's initiatives and programs this academic session.</p>
+                    </div>
+
+                    <div class="exec-cards-grid">
+                        <div class="exec-card">
+                            <div class="exec-avatar-circle">
+                                <div class="exec-avatar-img"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCX835yTqQNif4IJApexlAiLv-lSpfZdyD9d-aOsh3Zs7ju2j-hOulqx2G7qrF_9Gi8i5vviVf03MdkzZK34NIKCB-hA3Tel-W2Wyc9wlv1c8jFhpHaQL4WQ_2HErLJur61zgjJd-xEXkUjxXJmU87fYgYWcBLNAgirB5-Fc8KyLs6Mh0_1t21I-wNq9Jgqssg7Dh_JS2z5eOJrF5k_8efBzX4dyomduOVY6qFh4hqKMUfGuLiuJR9QmQ');">
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="exec-name">Kinsley Akpan</h4>
+                                <p class="exec-role">President</p>
+                            </div>
+                            <p class="exec-level">500 Level Agricultural & Biosystems Engineering</p>
+                        </div>
+
+                        <div class="exec-card">
+                            <div class="exec-avatar-circle">
+                                <div class="exec-avatar-img"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD4gR2Dh0152Yi6WvMQMDn6AfveS8-eiABIK13v0UMUvwfoQx2GSTvh2sbtuWLhQne55p_l_1V1s24nwRlDRnO3ikWX7JqFbyjLv3OGfjdyI0bFDaA25brJBmiybkAOKkXi8BPHI2NdlQrunpgzL3zQrSvseNIyesoRUyriqA7pDAiHclwCn1hbhJq1yRBDkrI9OhzlFb0H3tDoabe4YY-84mmVJpf6GsK_gtutOEf3iahBkgLIX8B5HQ');">
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="exec-name">Mfonobong Etuk</h4>
+                                <p class="exec-role">General Secretary</p>
+                            </div>
+                            <p class="exec-level">400 Level Agricultural & Biosystems Engineering</p>
+                        </div>
+
+                        <div class="exec-card">
+                            <div class="exec-avatar-circle">
+                                <div class="exec-avatar-img"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDLatqEfmZXNopB2ji31H9d1DhNOJLhQQhL695MBFleNm-kT6qUs1-DPgT8xiJbzjDinyT3beLYN__iVpyWCDNuiw_61neY2Iq-EK_l4NcO6ye0ESWs6615fGjGZlQvS1zXvL2JUKB1jpqppLS4Kc0FPbDiivhEOazsZ6efVRn1mzkQUjqynSjExr2BiaOmNYZHSDNYaiFMtYYoCI_lBIp6AkF7eOGHAllK7JvMt4jYW0CLVXJUmUr8Zg');">
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="exec-name">David Bassey</h4>
+                                <p class="exec-role">Financial Secretary</p>
+                            </div>
+                            <p class="exec-level">400 Level Agricultural & Biosystems Engineering</p>
+                        </div>
+
+                        <div class="exec-card">
+                            <div class="exec-avatar-circle">
+                                <div class="exec-avatar-img"
+                                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCkroe17Gs7ZSPWETCg6ZNqf8Qdevq1DWaGV5LE94FQ-dUrILJBdlesch_Ts-IvXIwQrUvd5GL204n5dQ5yJNt4GOA-xZ179YDHNAftpJqBLn73AHHLBULub-NjZZnc_ITWGR7KSHCEYt0N5V1M_ejKFqi3zWfitKFaC_MZi3JBn3n6vtUZsTbYFW1vSJFExuh-js9ig_G-C3md1x2zcqr5mGpDDQ9svmrbpOdOYCL3AVnzwAKGW2nAlw');">
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="exec-name">Grace Udom</h4>
+                                <p class="exec-role">Director of Publicity</p>
+                            </div>
+                            <p class="exec-level">300 Level Agricultural & Biosystems Engineering</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Upcoming Events & Activities -->
+                <div style="display: flex; flex-direction: column; gap: 2rem; padding-top: 2.5rem;">
+                    <div class="events-top-row">
+                        <div>
+                            <span class="section-eyebrow-sec">Action & Practice</span>
+                            <h3 class="advising-title" style="margin-top: 0.25rem;">Upcoming Events & Technical
+                                Workshops</h3>
+                        </div>
+                        <span style="font-size: 0.75rem; color: var(--on-surface-variant); font-weight: 500;">Semester
+                            Calendar 2024/2025</span>
+                    </div>
+
+                    <div class="events-cards-grid">
+                        <div class="event-card">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span class="event-date-badge">Nov 18, 2024</span>
+                                    <span class="material-symbols-outlined"
+                                        style="color: var(--secondary);">agriculture</span>
+                                </div>
+                                <h4 class="event-title">Annual Tractor Driving & Field Calibration Competition</h4>
+                                <p class="event-desc">Testing precision driving, tillage depth regulation, and fuel
+                                    efficiency on the university demonstration farm.</p>
+                            </div>
+                            <div class="event-footer">
+                                <span>Main Teaching Farm</span>
+                                <span class="event-target">Open to All Levels</span>
+                            </div>
+                        </div>
+
+                        <div class="event-card">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span class="event-date-badge">Dec 02, 2024</span>
+                                    <span class="material-symbols-outlined"
+                                        style="color: var(--secondary);">factory</span>
+                                </div>
+                                <h4 class="event-title">Agro-Allied Industrial Farm Visit</h4>
+                                <p class="event-desc">Guided technical excursion to modern rice milling and palm oil
+                                    processing plants in Akwa Ibom State.</p>
+                            </div>
+                            <div class="event-footer">
+                                <span>Bus Departure @ 8 AM</span>
+                                <span class="event-target">400 & 500 Level</span>
+                            </div>
+                        </div>
+
+                        <div class="event-card">
+                            <div>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <span class="event-date-badge">Jan 15, 2025</span>
+                                    <span class="material-symbols-outlined"
+                                        style="color: var(--secondary);">computer</span>
+                                </div>
+                                <h4 class="event-title">CAD & Hydraulic Systems Workshop</h4>
+                                <p class="event-desc">Hands-on training session on AutoCAD Plant 3D and hydraulic
+                                    circuit design for agricultural machinery.</p>
+                            </div>
+                            <div class="event-footer">
+                                <span>Engineering Computer Lab</span>
+                                <span class="event-target">Registration Req.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Membership Application Form -->
+                <div class="membership-form-box" id="join-niaesb">
+                    <div class="membership-form-header">
+                        <span
+                            style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--secondary-fixed); font-weight: 600;">Join
+                            The Movement</span>
+                        <h3 class="membership-title">NIAESB Membership Application Portal</h3>
+                        <p class="membership-lead">Complete the form below to register your membership for the 2024/2025
+                            academic session and gain full access to workshops, tractor training, and national symposia.
+                        </p>
+                    </div>
+
+                    <form class="membership-form-grid"
+                        onsubmit="event.preventDefault(); alert('Application submitted successfully! Check your student email for confirmation.');">
+                        <div class="member-field-group">
+                            <label class="member-label" for="full-name">Full Name (As in School ID)</label>
+                            <input class="member-input" id="full-name" type="text" placeholder="e.g. Samuel Okon Udeme"
+                                required>
+                        </div>
+                        <div class="member-field-group">
+                            <label class="member-label" for="matric-no">Matriculation Number</label>
+                            <input class="member-input" id="matric-no" type="text" placeholder="e.g. 19/EG/AG/045"
+                                required>
+                        </div>
+                        <div class="member-field-group">
+                            <label class="member-label" for="acad-level">Academic Level</label>
+                            <select class="member-select" id="acad-level">
+                                <option>100 Level</option>
+                                <option>200 Level</option>
+                                <option>300 Level</option>
+                                <option>400 Level</option>
+                                <option>500 Level</option>
+                            </select>
+                        </div>
+                        <div class="member-field-group">
+                            <label class="member-label" for="student-email">University Email</label>
+                            <input class="member-input" id="student-email" type="email"
+                                placeholder="student@uniuyo.edu.ng" required>
+                        </div>
+                        <div class="member-field-group">
+                            <label class="member-label" for="phone-no">Phone Number (WhatsApp)</label>
+                            <input class="member-input" id="phone-no" type="tel" placeholder="+234 800 000 0000"
+                                required>
+                        </div>
+                        <div style="display: flex; align-items: flex-end;">
+                            <button class="member-submit-btn" type="submit">Submit Application</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Resources Section -->
+        <section class="resources-section" id="resources-section" aria-label="Student Downloads and Resources">
+            <div class="resources-container">
+                <div class="resources-header">
+                    <div>
+                        <span class="section-eyebrow-sec">Essential Downloads</span>
+                        <h2 class="resources-title">Student Resources & Guidelines</h2>
+                    </div>
+                    <p class="resources-lead">
+                        Access official departmental timetables, examination rosters, and SIWES documentation for the
+                        current semester.
+                    </p>
+                </div>
+
+                <div class="resources-cards-grid">
+                    <div class="resource-download-card">
+                        <div>
+                            <div class="advising-icon-box">
+                                <span class="material-symbols-outlined">calendar_month</span>
+                            </div>
+                            <h3 class="resource-card-title">Lecture Timetables</h3>
+                            <p class="resource-card-text">
+                                Class schedules for 100L through 500L including lecture halls, studio sessions for
+                                agricultural machinery design, and laboratory allocations.
+                            </p>
+                        </div>
+                        <a class="resource-download-link" href="#">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                            <span>Download PDF Timetable</span>
+                        </a>
+                    </div>
+
+                    <div class="resource-download-card">
+                        <div>
+                            <div class="advising-icon-box">
+                                <span class="material-symbols-outlined">assignment</span>
+                            </div>
+                            <h3 class="resource-card-title">Examination Schedules</h3>
+                            <p class="resource-card-text">
+                                First and second semester continuous assessment and final examination timetables, seat
+                                allocations, and invigilation guidelines.
+                            </p>
+                        </div>
+                        <a class="resource-download-link" href="#">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                            <span>Download Exam Roster</span>
+                        </a>
+                    </div>
+
+                    <div class="resource-download-card">
+                        <div>
+                            <div class="advising-icon-box">
+                                <span class="material-symbols-outlined">work</span>
+                            </div>
+                            <h3 class="resource-card-title">SIWES Logbook Guidelines</h3>
+                            <p class="resource-card-text">
+                                Comprehensive guidelines for Student Industrial Work Experience Scheme (SIWES)
+                                placement, report writing standards, and supervisor evaluation forms.
+                            </p>
+                        </div>
+                        <a class="resource-download-link" href="#">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">download</span>
+                            <span>Download SIWES Guide</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>About ABE Uniuyo</h3>
+                    <p>Town Campus, P.M.B. 1017, Uyo, Akwa Ibom State, Nigeria.</p>
+                    <p>Email: abe@uniuyo.edu.ng</p>
+                    <p>Phone: +234 800 000 0000</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Accreditation</h3>
+                    <p>Fully accredited by the Council for the Regulation of Engineering in Nigeria (COREN) and National
+                        Universities Commission (NUC).</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer">Main
+                                Portal</a></li>
+                        <li><a href="#">Staff Portal</a></li>
+                        <li><a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer">Student
+                                Portal</a></li>
+                        <li><a href="students.html">NIAESB Student Branch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to department updates and research bulletins.</p>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2024 Department of Agricultural and Biosystems Engineering, University of Uyo. All rights
+                reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation Toggle Script -->
+    <script>
+        (() => {
+            const nav = document.querySelector(".primary-nav");
+            const toggle = document.querySelector(".nav-toggle");
+
+            if (!nav || !toggle) return;
+
+            const icon = toggle.querySelector(".material-symbols-outlined");
+            const container = nav.querySelector(".nav-container");
+
+            const setMenuOpen = (open) => {
+                nav.classList.toggle("is-open", open);
+                if (container) {
+                    container.classList.toggle("is-open", open);
+                }
+                toggle.setAttribute("aria-expanded", String(open));
+                if (icon) {
+                    icon.textContent = open ? "close" : "menu";
+                }
+            };
+
+            toggle.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const isOpen = !nav.classList.contains("is-open");
+                setMenuOpen(isOpen);
+            });
+
+            nav.querySelectorAll(".nav-link").forEach((link) => {
+                link.addEventListener("click", () => {
+                    setMenuOpen(false);
+                });
+            });
+
+            document.addEventListener("click", (e) => {
+                if (nav.classList.contains("is-open") && !nav.contains(e.target)) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && nav.classList.contains("is-open")) {
+                    setMenuOpen(false);
+                    toggle.focus();
+                }
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 900 && nav.classList.contains("is-open")) {
+                    setMenuOpen(false);
+                }
+            });
+        })();
+
+        // Student Dashboard Skeleton & Data Hydration Controller
+        (() => {
+            const skeletonEl = document.getElementById('dashboardSkeleton');
+            const contentEl = document.getElementById('dashboardContent');
+            const syncBtn = document.getElementById('btnSyncDashboard');
+
+            const nameEl = document.getElementById('dashStudentName');
+            const regEl = document.getElementById('dashStudentReg');
+
+            async function hydrateStudentData() {
+                try {
+                    // Fast cache hydration
+                    const rawAuth = sessionStorage.getItem('abe_student_auth');
+                    if (rawAuth) {
+                        const parsed = JSON.parse(rawAuth);
+                        if (parsed.name && nameEl) nameEl.textContent = parsed.name;
+                        if (parsed.regNumber && regEl) regEl.textContent = parsed.regNumber;
+                    }
+
+                    // Authoritative live profile hydration via AuthService
+                    if (window.AuthService && window.AuthService.isAuthenticated()) {
+                        const res = await window.AuthService.fetchWithAuth('/api/students/profile');
+                        if (res.ok) {
+                            const data = await res.json();
+                            if (data.success && data.student) {
+                                const st = data.student;
+                                if (st.fullName && nameEl) nameEl.textContent = st.fullName;
+                                if (st.regNumber && regEl) regEl.textContent = st.regNumber;
+                                const levelEl = document.getElementById('dashStudentLevel');
+                                if (st.profile && st.profile.level && levelEl) {
+                                    levelEl.textContent = `${st.profile.level} Level`;
+                                }
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.warn('Dashboard storage check:', e);
+                }
+            }
+
+            function loadDashboard(simulateDelay = false) {
+                if (!skeletonEl || !contentEl) return;
+                skeletonEl.style.display = 'flex';
+                contentEl.style.display = 'none';
+
+                if (simulateDelay) {
+                    if (syncBtn) {
+                        syncBtn.disabled = true;
+                        syncBtn.innerHTML = '<span class="btn-spinner" aria-hidden="true" style="margin-right: 0.35rem;"></span><span>Syncing...</span>';
+                    }
+                    setTimeout(() => {
+                        hydrateStudentData();
+                        skeletonEl.style.display = 'none';
+                        contentEl.style.display = 'block';
+                        if (syncBtn) {
+                            syncBtn.disabled = false;
+                            syncBtn.innerHTML = '<span class="material-symbols-outlined" style="font-size: 1.1rem;">sync</span><span>Sync Records</span>';
+                        }
+                    }, 500);
+                } else {
+                    hydrateStudentData();
+                    skeletonEl.style.display = 'none';
+                    contentEl.style.display = 'block';
+                }
+            }
+
+            if (syncBtn) {
+                syncBtn.addEventListener('click', () => loadDashboard(true));
+            }
+
+            // Initial load
+            loadDashboard(false);
+        })();
+    </script>
+    <!-- GSAP 3 Core & ScrollTrigger Plugin -->
+    <script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <!-- Central Reusable Animation Controller -->
+    <script src="js/animations.js"></script>
+    <!-- Central Authentication Service -->
+    <script src="js/auth.js"></script>
+
+    <script src="js/transitions.js" defer></script>
+    <script src="js/search.js" defer></script>
+</body>
+
+</html>

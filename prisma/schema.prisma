@@ -1,0 +1,116 @@
+// ==============================================================================
+// PRISMA SCHEMA DEFINITION
+// Department of Agricultural and Biosystems Engineering, University of Uyo
+// Configured for Supabase PostgreSQL (Supports Transaction Pooler & Direct URL)
+// ==============================================================================
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ------------------------------------------------------------------------------
+// 1. User Account & Identity
+// ------------------------------------------------------------------------------
+model User {
+  id           String          @id @default(uuid())
+  fullName     String          @map("full_name")
+  email        String          @unique
+  regNumber    String?         @unique @map("reg_number")
+  passwordHash String?         @map("password_hash")
+  role         Role            @default(STUDENT)
+  isActive     Boolean         @default(true) @map("is_active")
+  createdAt    DateTime        @default(now()) @map("created_at")
+  updatedAt    DateTime        @updatedAt @map("updated_at")
+  profile      StudentProfile?
+
+  @@map("users")
+}
+
+enum Role {
+  STUDENT
+  STAFF
+  ADMIN
+  SUPER_ADMIN
+}
+
+// ------------------------------------------------------------------------------
+// 2. Student Portal & Academic Record
+// ------------------------------------------------------------------------------
+model StudentProfile {
+  id                String   @id @default(uuid())
+  userId            String   @unique @map("user_id")
+  user              User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  level             Int      @default(100)
+  registeredCredits Int      @default(0) @map("registered_credits")
+  siwesStage        String?  @map("siwes_stage")
+  libraryClearance  Boolean  @default(false) @map("library_clearance")
+  activeStanding    Boolean  @default(true) @map("active_standing")
+  createdAt         DateTime @default(now()) @map("created_at")
+  updatedAt         DateTime @updatedAt @map("updated_at")
+
+  @@map("student_profiles")
+}
+
+// ------------------------------------------------------------------------------
+// 3. Departmental Digital Library Repository
+// ------------------------------------------------------------------------------
+model LibraryResource {
+  id          String       @id @default(uuid())
+  level       Int
+  semester    Semester
+  courseCode  String       @map("course_code")
+  courseTitle String       @map("course_title")
+  type        ResourceType
+  title       String
+  author      String?
+  format      String       @default("PDF")
+  fileUrl     String?      @map("file_url")
+  fileSize    String?      @map("file_size")
+  year        String?
+  description String?
+  createdAt   DateTime     @default(now()) @map("created_at")
+  updatedAt   DateTime     @updatedAt @map("updated_at")
+
+  @@map("library_resources")
+}
+
+enum Semester {
+  FIRST
+  SECOND
+}
+
+enum ResourceType {
+  LECTURE_NOTES
+  TEXTBOOKS_EBOOKS
+  PAST_QUESTIONS
+  ASSIGNMENTS_TUTORIALS
+  PRACTICAL_MATERIALS
+}
+
+// ------------------------------------------------------------------------------
+// 4. Contact Inquiries & Inquiries Log
+// ------------------------------------------------------------------------------
+model ContactInquiry {
+  id        String        @id @default(uuid())
+  fullName  String        @map("full_name")
+  email     String
+  category  String?
+  subject   String
+  message   String
+  status    InquiryStatus @default(UNREAD)
+  createdAt DateTime      @default(now()) @map("created_at")
+
+  @@map("contact_inquiries")
+}
+
+enum InquiryStatus {
+  UNREAD
+  IN_PROGRESS
+  RESPONDED
+}

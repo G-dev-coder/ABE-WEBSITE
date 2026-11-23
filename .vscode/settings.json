@@ -1,0 +1,6 @@
+{
+    "liveServer.settings.port": 5501,
+    "liveServer.settings.headers": {
+        "Cache-Control": "public, max-age=31536000, immutable"
+    }
+}

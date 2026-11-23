@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departmental Library & Resource Center - Department of Agricultural and Biosystems Engineering | University
+        of Uyo</title>
+    <!-- Google Fonts & Material Symbols (Preloaded & Combined for Zero Render-Blocking) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+            rel="stylesheet">
+    </noscript>
+    <!-- Dedicated Page Stylesheet -->
+    <link rel="stylesheet" href="css/library/style.css?v=3.0">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/search.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="css/search.css">
+        <style>
+            .fh-scroll-section:not(.fh-fade-in-down) {
+                opacity: 1 !important;
+            }
+        </style>
+    </noscript>
+    <link rel="icon" href="assets/images/logo.jpg">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="site-header">
+        <!-- Unified Header Bar -->
+        <div class="header-container">
+            <!-- Left: Branding -->
+            <div class="header-branding">
+                <img src="assets/images/logo.jpg" alt="ABE Uniuyo Emblem" class="identity-emblem" width="48" height="48"
+                    fetchpriority="high">
+                <div class="identity-titles">
+                    <span class="dept-name">NIAESB UNIUYO CHAPTER</span>
+                    <span class="faculty-name">Faculty of Engineering | University of Uyo</span>
+                </div>
+            </div>
+            <!-- Center: Navigation -->
+            <nav class="primary-nav" aria-label="Main Navigation">
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="nav-container">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="programmes.html" class="nav-link">Programmes</a>
+                    <a href="staff.html" class="nav-link">Staff</a>
+                    <a href="research.html" class="nav-link">Research</a>
+                    <a href="students.html" class="nav-link">Students</a>
+                    <a href="library.html" class="nav-link active" aria-current="page">Library</a>
+                    <a href="news.html" class="nav-link">News &amp; Events</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+            </nav>
+            <!-- Right: User Actions -->
+            <div class="header-actions">
+                <a href="login.html" class="header-action-link">Login</a>
+                <a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer"
+                    class="header-action-link">Student Portal</a>
+                <button type="button" class="header-action-link search-btn" id="siteSearchBtn"
+                    aria-label="Open website search">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero / Search Section -->
+        <section class="library-hero" aria-label="Library Repository Search">
+            <div class="library-hero-bg"></div>
+            <div class="library-hero-glow"></div>
+            <div class="library-hero-inner">
+                <div>
+                    <span class="library-badge-tag">ABE Scholarly Repository</span>
+                    <h1 class="library-hero-title fh-intro">Departmental Library & Resource Center</h1>
+                    <p class="library-hero-lead">Access over 12,000 digitized textbooks, peer-reviewed journals, final
+                        year theses, and specialized agricultural & biosystems engineering manuals.</p>
+                </div>
+
+                <!-- Search Interface Card -->
+                <div class="library-search-card">
+                    <form role="search" id="heroSearchForm">
+                        <div class="search-inputs-row">
+                            <div class="search-field-wrapper">
+                                <span class="material-symbols-outlined search-icon-inside">search</span>
+                                <input id="library-search" name="q" type="text" class="lib-search-input"
+                                    placeholder="Search by course code, title, or keyword (e.g. ABE 412, Hydrology)...">
+                            </div>
+                            <div class="lib-category-select-wrap">
+                                <select id="filter-level" name="level" class="lib-category-select"
+                                    aria-label="Filter by Academic Level">
+                                    <option value="all">All Levels (100L - 500L)</option>
+                                    <option value="100">100 Level</option>
+                                    <option value="200">200 Level</option>
+                                    <option value="300">300 Level</option>
+                                    <option value="400">400 Level</option>
+                                    <option value="500">500 Level</option>
+                                </select>
+                            </div>
+                            <div class="lib-category-select-wrap">
+                                <select id="filter-semester" name="semester" class="lib-category-select"
+                                    aria-label="Filter by Semester">
+                                    <option value="all">All Semesters</option>
+                                    <option value="first">First Semester</option>
+                                    <option value="second">Second Semester</option>
+                                </select>
+                            </div>
+                            <div class="lib-category-select-wrap">
+                                <select id="filter-resource-type" name="type" class="lib-category-select"
+                                    aria-label="Filter by Resource Type">
+                                    <option value="all">All Resource Types</option>
+                                    <option value="Lecture Notes">Lecture Notes</option>
+                                    <option value="Textbooks and E-books">Textbooks &amp; E-books</option>
+                                    <option value="Past Questions">Past Questions</option>
+                                    <option value="Assignments and Tutorials">Assignments &amp; Tutorials</option>
+                                    <option value="Additional Learning Materials">Additional Learning Materials</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="lib-search-btn" id="hero-search-btn"><span
+                                    class="material-symbols-outlined" style="font-size: 1.125rem;">search</span> Search
+                                Archive</button>
+                        </div>
+                    </form>
+
+                    <div class="popular-tags-row">
+                        <span class="popular-tags-label">Popular Searches:</span>
+                        <a href="#" class="popular-tag-item">Soil &amp; Water Engineering</a>
+                        <a href="#" class="popular-tag-item">Farm Power &amp; Machinery</a>
+                        <a href="#" class="popular-tag-item">Post-Harvest Technology</a>
+                        <a href="#" class="popular-tag-item">Aquacultural Engineering</a>
+                        <a href="#" class="popular-tag-item">Renewable Energy Systems</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academic Resource Repository & Level Explorer -->
+        <section class="level-explorer-section" id="level-resource-view" aria-label="Academic Resource Repository">
+            <div class="level-explorer-container">
+
+                <!-- Explorer Level Header Strip -->
+                <div class="explorer-top-strip">
+                    <div class="explorer-title-box">
+                        <span class="explorer-eyebrow"><span class="material-symbols-outlined"
+                                style="font-size: 0.95rem;">layers</span> Active Undergraduate Level</span>
+                        <h3 class="explorer-heading" id="explorerLevelTitle">100 Level Academic Curriculum</h3>
+                        <p class="explorer-subheading" id="explorerLevelDesc">Foundational Sciences &amp; Basic
+                            Engineering Prerequisites</p>
+                    </div>
+                    <div class="explorer-level-pills" id="activeLevelPills" aria-label="Switch Academic Level">
+                        <!-- 100L, 200L, 300L, 400L, 500L quick pills -->
+                    </div>
+                </div>
+
+                <!-- Semester Switching & Course Search Bar -->
+                <div class="explorer-controls-bar">
+                    <div class="semester-tabs-group" role="tablist" aria-label="Semester Selection">
+                        <button type="button" class="sem-tab-btn active" id="tabFirstSemester" role="tab"
+                            aria-selected="true">
+                            <span class="material-symbols-outlined">looks_one</span>
+                            <span>First Semester</span>
+                            <span class="sem-count" id="firstSemCount">--</span>
+                        </button>
+                        <button type="button" class="sem-tab-btn" id="tabSecondSemester" role="tab"
+                            aria-selected="false">
+                            <span class="material-symbols-outlined">looks_two</span>
+                            <span>Second Semester</span>
+                            <span class="sem-count" id="secondSemCount">--</span>
+                        </button>
+                    </div>
+
+                    <div class="explorer-filter-group">
+                        <div class="in-explorer-search-wrap">
+                            <span class="material-symbols-outlined search-icon">search</span>
+                            <input type="text" id="explorerSearchInput" class="explorer-search-input"
+                                placeholder="Search by course code, title, or document name...">
+                        </div>
+                        <select id="explorerTypeFilter" class="explorer-type-select"
+                            aria-label="Filter courses by material type">
+                            <option value="all">All Resource Types</option>
+                            <option value="Lecture Notes">Lecture Notes</option>
+                            <option value="Textbooks and E-books">Textbooks &amp; E-books</option>
+                            <option value="Past Questions">Past Questions</option>
+                            <option value="Assignments and Tutorials">Assignments &amp; Tutorials</option>
+                            <option value="Additional Learning Materials">Additional Learning Materials</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Active Filter Summary -->
+                <div class="filter-summary-container" id="activeFilterSummary"></div>
+
+                <!-- Courses Grid Container with Initial Skeleton Loading State -->
+                <div class="courses-grid-container" id="coursesGrid" role="region" aria-live="polite">
+                    <!-- Premium Skeleton Placeholders (Replaced immediately upon data hydration) -->
+                    <article class="course-skeleton-card" aria-hidden="true">
+                        <div>
+                            <div class="course-skeleton-header">
+                                <span class="skeleton skeleton-badge" style="width: 84px; height: 26px;"></span>
+                                <span class="skeleton skeleton-badge" style="width: 96px; height: 22px;"></span>
+                            </div>
+                            <div class="skeleton skeleton-title" style="width: 85%; height: 22px; margin-top: 6px;">
+                            </div>
+                            <div class="skeleton skeleton-text w-100" style="margin-top: 8px;"></div>
+                            <div class="skeleton skeleton-text w-65"></div>
+                            <div class="course-skeleton-tags">
+                                <span class="skeleton skeleton-pill" style="width: 80px; height: 22px;"></span>
+                                <span class="skeleton skeleton-pill" style="width: 110px; height: 22px;"></span>
+                                <span class="skeleton skeleton-pill" style="width: 70px; height: 22px;"></span>
+                            </div>
+                        </div>
+                        <div class="course-skeleton-footer">
+                            <span class="skeleton skeleton-badge" style="width: 100px; height: 24px;"></span>
+                            <span class="skeleton skeleton-btn" style="width: 115px; height: 32px;"></span>
+                        </div>
+                    </article>
+                    <article class="course-skeleton-card" aria-hidden="true">
+                        <div>
+                            <div class="course-skeleton-header">
+                                <span class="skeleton skeleton-badge" style="width: 84px; height: 26px;"></span>
+                                <span class="skeleton skeleton-badge" style="width: 96px; height: 22px;"></span>
+                            </div>
+                            <div class="skeleton skeleton-title" style="width: 80%; height: 22px; margin-top: 6px;">
+                            </div>
+                            <div class="skeleton skeleton-text w-100" style="margin-top: 8px;"></div>
+                            <div class="skeleton skeleton-text w-50"></div>
+                            <div class="course-skeleton-tags">
+                                <span class="skeleton skeleton-pill" style="width: 90px; height: 22px;"></span>
+                                <span class="skeleton skeleton-pill" style="width: 85px; height: 22px;"></span>
+                            </div>
+                        </div>
+                        <div class="course-skeleton-footer">
+                            <span class="skeleton skeleton-badge" style="width: 100px; height: 24px;"></span>
+                            <span class="skeleton skeleton-btn" style="width: 115px; height: 32px;"></span>
+                        </div>
+                    </article>
+                    <article class="course-skeleton-card" aria-hidden="true">
+                        <div>
+                            <div class="course-skeleton-header">
+                                <span class="skeleton skeleton-badge" style="width: 84px; height: 26px;"></span>
+                                <span class="skeleton skeleton-badge" style="width: 96px; height: 22px;"></span>
+                            </div>
+                            <div class="skeleton skeleton-title" style="width: 90%; height: 22px; margin-top: 6px;">
+                            </div>
+                            <div class="skeleton skeleton-text w-100" style="margin-top: 8px;"></div>
+                            <div class="skeleton skeleton-text w-75"></div>
+                            <div class="course-skeleton-tags">
+                                <span class="skeleton skeleton-pill" style="width: 80px; height: 22px;"></span>
+                                <span class="skeleton skeleton-pill" style="width: 100px; height: 22px;"></span>
+                                <span class="skeleton skeleton-pill" style="width: 80px; height: 22px;"></span>
+                            </div>
+                        </div>
+                        <div class="course-skeleton-footer">
+                            <span class="skeleton skeleton-badge" style="width: 100px; height: 24px;"></span>
+                            <span class="skeleton skeleton-btn" style="width: 115px; height: 32px;"></span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Resource Collection Modal / Drawer -->
+        <div class="course-modal-backdrop hidden" id="courseResourceModal" role="dialog" aria-modal="true"
+            aria-labelledby="modalCourseTitle">
+            <div class="course-modal-dialog"></div>
+        </div>
+
+        <!-- Document Preview Viewer Modal -->
+        <div class="preview-modal-backdrop hidden" id="documentPreviewModal" role="dialog" aria-modal="true">
+            <div class="preview-modal-dialog"></div>
+        </div>
+
+        <!-- New Arrivals & Featured Publications -->
+        <section class="arrivals-section" aria-label="Recent Additions and Featured Publications">
+            <div class="arrivals-container">
+                <div class="arrivals-top-bar">
+                    <div>
+                        <span class="category-eyebrow">Recent Additions</span>
+                        <h2 class="categories-title">Featured Publications & New Arrivals</h2>
+                    </div>
+                    <div class="carousel-nav-arrows">
+                        <button type="button" class="carousel-arrow-btn" aria-label="Previous publication"><span
+                                class="material-symbols-outlined">chevron_left</span></button>
+                        <button type="button" class="carousel-arrow-btn" aria-label="Next publication"><span
+                                class="material-symbols-outlined">chevron_right</span></button>
+                    </div>
+                </div>
+
+                <div class="arrivals-cards-grid">
+                    <!-- Publication 1 -->
+                    <article class="publication-card">
+                        <div>
+                            <div class="publication-cover"
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA6tFN4RMGPq-d-OCDMBjTjuczFA86Vg_appZumEamutqAxqIijVoXSjU_jpETX5o6YftbgNrOy5KL0FHo1a0nNUVcqwe2XIEYR9uKqM4395-7EiNY-6hUsUe65ciZ4ONrIQTMhfaHcG2FhPYmMdzsTkVm-DwvthrhnKOWkie80EN-gF9r6w72NXZJTF29swITaJqstKP2fmvY1qRg3E25-tyfBlTYQxVHGnLhoHoayqZ0t1cXhvlqnbQ');">
+                                <span class="pub-status-badge badge-sec">New Arrival</span>
+                            </div>
+                            <div class="publication-body">
+                                <div class="pub-meta-row">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 0.875rem;">agriculture</span>
+                                    <span>Farm Power & Machinery • 2024 Release</span>
+                                </div>
+                                <h3 class="pub-title">Principles of Agricultural Tractor Design & Performance (3rd
+                                    Edition)</h3>
+                                <p class="pub-author">Prof. E. J. Akpan & Dr. M. O. Etuk</p>
+                            </div>
+                        </div>
+                        <div class="publication-footer">
+                            <span class="pub-avail-tag"><span class="material-symbols-outlined"
+                                    style="font-size: 0.875rem;">check_circle</span> Print & E-book</span>
+                            <button type="button" class="pub-action-btn">View Resource</button>
+                        </div>
+                    </article>
+
+                    <!-- Publication 2 -->
+                    <article class="publication-card">
+                        <div>
+                            <div class="publication-cover"
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDXTuPMF0aTQl8k1mSgIBIAq1njkf6E7nmBwIHLqrgM2LpW10tSBKqskinfKw2UpnE5CV3-NcqYSicTLFoPjHveZYJuxyZu1osT9izSu4Ifdl9ATQlPABcsEw-nx6rEggitM6e_0qhwD1HJxP2vDq_h_3paYTjU4n4EUa9UQ2MJPuG0BgMk_jo8palre0tmhvUrrFEEsim3lxMmfxwwMAGOeWnZZf_s5BP36Nn-6da9eBLcrzbo6Lboww');">
+                                <span class="pub-status-badge badge-pri">NJAE Featured</span>
+                            </div>
+                            <div class="publication-body">
+                                <div class="pub-meta-row">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 0.875rem;">water_drop</span>
+                                    <span>Soil & Water Engineering • Vol. 42, Issue 2</span>
+                                </div>
+                                <h3 class="pub-title">Optimization of Solar-Powered Drip Irrigation Systems in Humid
+                                    Tropical Soils</h3>
+                                <p class="pub-author">Engr. Dr. K. S. Udofia et al.</p>
+                            </div>
+                        </div>
+                        <div class="publication-footer">
+                            <span class="pub-avail-tag"><span class="material-symbols-outlined"
+                                    style="font-size: 0.875rem;">download</span> Open Access PDF (2.4 MB)</span>
+                            <button type="button" class="pub-action-btn">Download</button>
+                        </div>
+                    </article>
+
+                    <!-- Publication 3 -->
+                    <article class="publication-card">
+                        <div>
+                            <div class="publication-cover"
+                                style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAhe4_kTWdnVCPDsI-bBEFdmc6o5mK_4fylEcQgQHAATa74N-WAXBwdDbsSQ-iOo5vQJoWZlvJwp0qheDemNA40H3dB2YZZCXYD-Tb9p1NtZd4GgtZJrXor5SEo7YB9tEA_TBCVrULoW_VJ4CeJjDijgTmaIJrUcSKnOVNOpSwMJylS9R6flbIocf_V_GiMxOFEmAE4Gjx72ha-6lSK9FH_wZ3NzIttbDkW02DeN6LlMSihtN5loG_ExA');">
+                                <span class="pub-status-badge badge-sec">Top Dissertation</span>
+                            </div>
+                            <div class="publication-body">
+                                <div class="pub-meta-row">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 0.875rem;">warehouse</span>
+                                    <span>Post-Harvest Technology • Ph.D. Dissertation</span>
+                                </div>
+                                <h3 class="pub-title">Development of an Automated Hermetic Storage Silo for Tropical
+                                    Grain Preservation</h3>
+                                <p class="pub-author">Dr. Aniedi Bassey (Ph.D. Thesis, 2023)</p>
+                            </div>
+                        </div>
+                        <div class="publication-footer">
+                            <span class="pub-avail-tag"><span class="material-symbols-outlined"
+                                    style="font-size: 0.875rem;">verified</span> Institutional Archive</span>
+                            <button type="button" class="pub-action-btn">Read Online</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>About ABE Uniuyo</h3>
+                    <p>Town Campus, P.M.B. 1017, Uyo, Akwa Ibom State, Nigeria.</p>
+                    <p>Email: abe@uniuyo.edu.ng</p>
+                    <p>Phone: +234 800 000 0000</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Accreditation</h3>
+                    <p>Fully accredited by the Council for the Regulation of Engineering in Nigeria (COREN) and National
+                        Universities Commission (NUC).</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer">Main
+                                Portal</a></li>
+                        <li><a href="#">Staff Portal</a></li>
+                        <li><a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer">Student
+                                Portal</a></li>
+                        <li><a href="students.html">NIAESB Student Branch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to department updates and research bulletins.</p>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2024 Department of Agricultural and Biosystems Engineering, University of Uyo. All rights
+                reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Navigation Toggle Script -->
+    <script>
+        (() => {
+            const nav = document.querySelector(".primary-nav");
+            const toggle = document.querySelector(".nav-toggle");
+            if (!nav || !toggle) return;
+
+            const icon = toggle.querySelector(".material-symbols-outlined");
+            const container = nav.querySelector(".nav-container");
+
+            const setMenuOpen = (open) => {
+                nav.classList.toggle("is-open", open);
+                if (container) {
+                    container.classList.toggle("is-open", open);
+                }
+                toggle.setAttribute("aria-expanded", String(open));
+                if (icon) {
+                    icon.textContent = open ? "close" : "menu";
+                }
+            };
+
+            toggle.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const isOpen = !nav.classList.contains("is-open");
+                setMenuOpen(isOpen);
+            });
+
+            nav.querySelectorAll(".nav-link").forEach((link) => {
+                link.addEventListener("click", () => {
+                    setMenuOpen(false);
+                });
+            });
+
+            document.addEventListener("click", (e) => {
+                if (nav.classList.contains("is-open") && !nav.contains(e.target)) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && nav.classList.contains("is-open")) {
+                    setMenuOpen(false);
+                    toggle.focus();
+                }
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 900 && nav.classList.contains("is-open")) {
+                    setMenuOpen(false);
+                }
+            });
+        })();
+    </script>
+    <!-- GSAP 3 Core & ScrollTrigger Plugin -->
+    <script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <!-- Central Reusable Animation Controller -->
+    <script src="js/animations.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/transitions.js" defer></script>
+    <script src="js/search.js" defer></script>
+    <script src="js/library.js?v=3.0" defer></script>
+</body>
+
+</html>

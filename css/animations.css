@@ -1,0 +1,933 @@
+/**
+ * ============================================================================
+ * ABE UNIUYO - SMOOTH MOTION & TRANSITIONS SYSTEM (css/animations.css)
+ * Stitch Academic Editorial Design System
+ * Fluid, refined, non-jarring transitions (cool, not harsh)
+ * ============================================================================
+ */
+
+/* --------------------------------------------------------------------------
+ * 1. Native View Transitions (Supported modern browsers)
+ * -------------------------------------------------------------------------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: pageFadeOut 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+::view-transition-new(root) {
+  animation: pageFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. Page Entrance & Exit Transitions (Universal Cross-Browser Fallback)
+ * Pure opacity fade on entrance eliminates Cumulative Layout Shift (CLS)
+ * -------------------------------------------------------------------------- */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pageFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* Base Body Transition State */
+body {
+  opacity: 1;
+  animation: pageFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: opacity;
+}
+
+/* Page leaving state applied by transitions.js */
+body.is-page-leaving {
+  opacity: 0 !important;
+  transform: translateY(-6px) !important;
+  transition: opacity 0.18s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Smooth Content Stagger & Fade-In for Sections (Zero Layout Shift)
+ * -------------------------------------------------------------------------- */
+@keyframes subtleFadeIn {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+main>section {
+  animation: subtleFadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+main>section:nth-child(1) {
+  animation-delay: 0.02s;
+}
+
+main>section:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+main>section:nth-child(3) {
+  animation-delay: 0.08s;
+}
+
+main>section:nth-child(4) {
+  animation-delay: 0.11s;
+}
+
+/* --------------------------------------------------------------------------
+ * 3.1 Layout Shift Prevention: Universal Image Aspect Ratios & Dimension Locks
+ * -------------------------------------------------------------------------- */
+img {
+  max-width: 100%;
+}
+
+.identity-emblem {
+  width: 3rem;
+  height: 3rem;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+}
+
+.hod-image {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.research-showcase img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.news-card-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.staff-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.gallery-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Image Containers: Smooth, Seamless Hover Animations
+ * -------------------------------------------------------------------------- */
+/* Universal Image Wrappers */
+.hod-image-wrapper,
+.gallery-img-wrap,
+.gallery-item,
+.news-card-image,
+.staff-card-avatar,
+.staff-photo-wrapper,
+.showcase-img,
+.research-showcase,
+.library-hero,
+.hero-section {
+  overflow: hidden;
+  position: relative;
+}
+
+/* Images inside interactive containers */
+.hod-image-wrapper img,
+.gallery-item img,
+.news-card img,
+.staff-card img,
+.showcase-card img,
+.research-showcase img,
+.programme-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+}
+
+/* Subtle, refined zoom-in on hover (cool, not harsh) */
+.gallery-item:hover img,
+.news-card:hover .news-card-image img,
+.news-card:hover img,
+.staff-card:hover .staff-card-avatar img,
+.showcase-card:hover img,
+.research-showcase:hover img {
+  transform: scale(1.045);
+  filter: brightness(1.02);
+}
+
+.hod-image-wrapper:hover .hod-image {
+  transform: scale(1.03);
+}
+
+/* Light image shine overlay on hover */
+.gallery-item::after,
+.news-card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+
+.gallery-item:hover::after,
+.news-card:hover .news-card-image::after {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Cards & Modular Containers: Smooth Hover Elevation
+ * -------------------------------------------------------------------------- */
+.programme-card,
+.news-card,
+.staff-card,
+.gallery-item,
+.resource-card,
+.lab-card,
+.showcase-card,
+.stat-item,
+.contact-card,
+.vision-card,
+.accreditation-card,
+.category-card {
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+/* Subtle upward float with soft diffused shadow */
+.programme-card:hover,
+.news-card:hover,
+.staff-card:hover,
+.gallery-item:hover,
+.resource-card:hover,
+.lab-card:hover,
+.showcase-card:hover,
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -8px rgba(1, 45, 29, 0.12),
+    0 4px 10px -2px rgba(0, 0, 0, 0.04);
+}
+
+.stat-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -6px rgba(1, 45, 29, 0.08);
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Flexbox & Interactive Elements: Fluid Transitions
+ * -------------------------------------------------------------------------- */
+/* Smooth Flex Tags & Filter Pills */
+.popular-tag-item,
+.filter-btn,
+.card-tag,
+.search-hint-badge,
+.search-result-badge,
+.dept-badge {
+  display: inline-flex;
+  align-items: center;
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.popular-tag-item:hover,
+.filter-btn:hover {
+  transform: translateY(-1.5px);
+  box-shadow: 0 4px 10px rgba(1, 45, 29, 0.09);
+}
+
+.popular-tag-item:active,
+.filter-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Quick Index list items (Homepage hero) */
+.quick-index-item {
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    padding-left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.quick-index-item:hover {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Buttons & Primary Action Links: Seamless Micro-Interactions
+ * -------------------------------------------------------------------------- */
+.btn,
+.submit-auth-btn,
+.lib-search-btn,
+.hero-btn,
+.btn-primary,
+.btn-secondary,
+.cta-button {
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, box-shadow;
+}
+
+.btn:hover,
+.submit-auth-btn:hover,
+.lib-search-btn:hover,
+.hero-btn:hover,
+.btn-primary:hover,
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px -2px rgba(1, 45, 29, 0.22);
+}
+
+.btn:active,
+.submit-auth-btn:active,
+.lib-search-btn:active,
+.hero-btn:active,
+.btn-primary:active,
+.cta-button:active {
+  transform: translateY(0) scale(0.98);
+  box-shadow: 0 2px 6px -1px rgba(1, 45, 29, 0.16);
+}
+
+/* Navigation Links Smooth Underline & Color Transition */
+.nav-link {
+  position: relative;
+  transition: color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0.25rem;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background-color: #f3c669;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    left 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 2px;
+}
+
+.nav-link:hover::after {
+  width: 70%;
+  left: 15%;
+}
+
+.nav-link.active::after {
+  width: 70%;
+  left: 15%;
+  background-color: #f3c669;
+}
+
+/* Header Action Text Links (Login, Student Portal, Search) */
+.header-actions .header-action-link {
+  transition: color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.header-actions .header-action-link:hover {
+  transform: translateY(-1px);
+}
+
+.header-actions .header-action-link:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* --------------------------------------------------------------------------
+ * 8. Mobile Navigation Drawer Animation
+ * -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .primary-nav .nav-container {
+    transition: opacity 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    transform-origin: top;
+  }
+
+  .primary-nav:not(.is-open) .nav-container:not(.is-open) {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.98);
+    pointer-events: none;
+  }
+
+  .primary-nav.is-open .nav-container,
+  .primary-nav .nav-container.is-open {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) scaleY(1) !important;
+    pointer-events: auto !important;
+    max-height: calc(100vh - 160px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-toggle {
+    cursor: pointer;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .primary-nav.is-open .nav-link,
+  .primary-nav .nav-container.is-open .nav-link {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    min-height: 44px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+ * 9. Accessible Reduced Motion Preference
+ * -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  body,
+  body.is-page-leaving {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   10. Reusable Institutional Skeleton Loading System
+   Matches NAIESB forest green, gold and warm neutral aesthetic.
+   ========================================================================== */
+
+/* Shimmer Animation: smooth, subtle left-to-right gradient sweep */
+@keyframes skeleton-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Base Skeleton Class (Light Surfaces) */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #e8ebe7 0%,
+    #f5f7f5 35%,
+    #e8ebe7 70%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  border-radius: var(--radius-sm, 4px);
+  color: transparent !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Dark-Surface Skeleton Shimmer (Dark cards, hero backgrounds, video scrims) */
+.skeleton-dark {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0.16) 35%,
+    rgba(255, 255, 255, 0.06) 70%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 1.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  border-radius: var(--radius-sm, 4px);
+  color: transparent !important;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Element Placeholder Utilities */
+.skeleton-text {
+  height: 0.85rem;
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.skeleton-text.w-100 { width: 100%; }
+.skeleton-text.w-85 { width: 85%; }
+.skeleton-text.w-75 { width: 75%; }
+.skeleton-text.w-65 { width: 65%; }
+.skeleton-text.w-50 { width: 50%; }
+.skeleton-text.w-35 { width: 35%; }
+.skeleton-text.w-25 { width: 25%; }
+
+.skeleton-title {
+  height: 1.35rem;
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  display: block;
+}
+
+.skeleton-pill {
+  display: inline-block;
+  height: 1.5rem;
+  min-width: 4.5rem;
+  border-radius: 9999px;
+}
+
+.skeleton-badge {
+  display: inline-block;
+  height: 1.35rem;
+  min-width: 3.5rem;
+  border-radius: 4px;
+}
+
+.skeleton-btn {
+  display: inline-block;
+  height: 2.25rem;
+  min-width: 7rem;
+  border-radius: 6px;
+}
+
+.skeleton-avatar {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.skeleton-img {
+  width: 100%;
+  height: 100%;
+  min-height: 10rem;
+  border-radius: var(--radius-lg, 8px);
+  display: block;
+}
+
+/* Reusable Skeleton Card Shell */
+.skeleton-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(227, 226, 223, 0.75);
+  border-radius: var(--radius-xl, 14px);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+/* Course Card Skeleton Component (Library 100L - 500L) */
+.course-skeleton-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(227, 226, 223, 0.75);
+  border-radius: 12px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 260px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  transition: opacity 0.25s ease;
+}
+
+.course-skeleton-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.course-skeleton-tags {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.course-skeleton-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  margin-top: 1.25rem;
+  border-top: 1px solid rgba(227, 226, 223, 0.6);
+}
+
+/* Publication Card Skeleton (News & Library Arrivals) */
+.pub-skeleton-card {
+  background: var(--surface, #ffffff);
+  border: 1px solid rgba(227, 226, 223, 0.75);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  box-sizing: border-box;
+}
+
+.pub-skeleton-cover {
+  width: 100%;
+  height: 180px;
+}
+
+.pub-skeleton-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.pub-skeleton-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid rgba(227, 226, 223, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Student Dashboard Skeleton System */
+.dashboard-skeleton-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  width: 100%;
+}
+
+.dashboard-skeleton-profile {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-radius: 14px;
+  border: 1px solid rgba(227, 226, 223, 0.75);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard-skeleton-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.dashboard-skeleton-stat-card {
+  padding: 1.25rem;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(227, 226, 223, 0.75);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dashboard-skeleton-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .dashboard-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Button & Form Loading Spinner */
+.btn-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spinner-rotate 0.75s linear infinite;
+  vertical-align: middle;
+  flex-shrink: 0;
+  margin-right: 0.45rem;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Asset Loading State for Background Images & Media */
+.asset-loading-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.asset-loading-shimmer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(1, 45, 29, 0.4) 0%,
+    rgba(9, 74, 50, 0.6) 35%,
+    rgba(1, 45, 29, 0.4) 70%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 2s infinite ease-in-out;
+  z-index: 2;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.asset-loading-shimmer.asset-loaded::before {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Image Containers Progressive Shimmer Placeholders */
+.featured-image-col,
+.archive-img-wrap,
+.publication-cover,
+.publication-item-card .pub-cover-col,
+.news-card-image {
+  background-color: #e8ebe7;
+  background-image: linear-gradient(
+    90deg,
+    #e8ebe7 0%,
+    #f4f6f4 35%,
+    #e8ebe7 70%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-shimmer 2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-image-col,
+  .archive-img-wrap,
+  .publication-cover,
+  .publication-item-card .pub-cover-col,
+  .news-card-image {
+    animation: none !important;
+    background-image: none !important;
+  }
+}
+
+/* ==========================================================================
+   5. CENTRAL REUSABLE ANIMATION SYSTEM (ABE UNIUYO)
+   Standardized keyframes, entrance timings, and sequence classes across all pages
+   ========================================================================== */
+
+/* 5.1 Hero H1 Fade-In-Left Entrance */
+.fh-intro {
+  opacity: 0;
+  animation: fh-fadeInLeft 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes fh-fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 5.2 Hero Buttons Bounce-In Entrance */
+.fh-bounce-in {
+  animation: fh-bounceIn 0.75s cubic-bezier(0.68, -0.55, 0.265, 1.55) both;
+}
+
+@keyframes fh-bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.fh-button-one {
+  opacity: 0;
+  animation: fh-bounceIn 0.75s cubic-bezier(0.68, -0.55, 0.265, 1.55) 0.85s both;
+}
+
+.fh-button-two {
+  opacity: 0;
+  animation: fh-bounceIn 0.75s cubic-bezier(0.68, -0.55, 0.265, 1.55) 1.05s both;
+}
+
+.btn-primary.fh-button-one:hover,
+.btn-secondary.fh-button-two:hover,
+.hero-btn-primary.fh-button-one:hover,
+.hero-btn-secondary.fh-button-two:hover,
+.btn-secondary-solid.fh-button-one:hover,
+.btn-translucent-outline.fh-button-two:hover,
+.hero-btn-dark.fh-button-one:hover,
+.hero-btn-light.fh-button-two:hover {
+  transform: translateY(-1px) !important;
+}
+
+/* 5.3 Hero Description Text Reveal */
+.fh-hero-desc {
+  opacity: 0;
+  animation: fh-fadeInDesc 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
+}
+
+@keyframes fh-fadeInDesc {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 5.4 Quick Index / Side Card / Hero Media Fade-In-Right */
+.fh-fade-in-right {
+  animation: fh-fadeInRight 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fh-fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* 5.5 Statistics Card / Metrics Grid Fade-In-Up */
+.fh-fade-in-up {
+  opacity: 0;
+  animation: fh-fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.95s both;
+}
+
+.fh-fade-in-up-now {
+  opacity: 0;
+  animation: fh-fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes fh-fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 5.6 Section Entrance: Fade-In-Down */
+.fh-fade-in-down {
+  animation: fh-fadeInDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+@keyframes fh-fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 5.7 Initial Hidden State for Scroll-Triggered Sections (Zero CLS) */
+.fh-scroll-section:not(.fh-fade-in-down),
+[data-animate-section]:not(.fh-fade-in-down),
+.hod-section:not(.fh-fade-in-down),
+.programmes-section:not(.fh-fade-in-down),
+.research-section:not(.fh-fade-in-down),
+.niaesb-banner:not(.fh-fade-in-down),
+.news-section:not(.fh-fade-in-down) {
+  opacity: 0;
+  animation: none !important;
+}
+
+/* 5.8 Reduced-Motion Accessibility Rules */
+@media (prefers-reduced-motion: reduce) {
+  .fh-intro,
+  .fh-bounce-in,
+  .fh-button-one,
+  .fh-button-two,
+  .fh-hero-desc,
+  .fh-fade-in-right,
+  .fh-fade-in-up,
+  .fh-fade-in-up-now,
+  .fh-fade-in-down,
+  .fh-scroll-section,
+  [data-animate-section] {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .fh-scroll-section:not(.fh-fade-in-down),
+  [data-animate-section]:not(.fh-fade-in-down),
+  .hod-section:not(.fh-fade-in-down),
+  .programmes-section:not(.fh-fade-in-down),
+  .research-section:not(.fh-fade-in-down),
+  .niaesb-banner:not(.fh-fade-in-down),
+  .news-section:not(.fh-fade-in-down) {
+    opacity: 1 !important;
+  }
+}

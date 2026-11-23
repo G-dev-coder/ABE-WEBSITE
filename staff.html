@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Directory - Department of Agricultural and Biosystems Engineering | University of Uyo</title>
+    <!-- Google Fonts & Material Symbols (Preloaded & Combined for Zero Render-Blocking) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+            rel="stylesheet">
+    </noscript>
+    <!-- Dedicated Page Stylesheet -->
+    <link rel="stylesheet" href="css/staff/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/search.css" media="print" onload="this.media='all'">
+    <noscript>
+        <link rel="stylesheet" href="css/search.css">
+        <style>
+            .fh-scroll-section:not(.fh-fade-in-down) {
+                opacity: 1 !important;
+            }
+        </style>
+    </noscript>
+    <link rel="icon" href="assets/images/logo.jpg">
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header class="site-header">
+        <!-- Unified Header Bar -->
+        <div class="header-container">
+            <!-- Left: Branding -->
+            <div class="header-branding">
+                <img src="assets/images/logo.jpg" alt="ABE Uniuyo Emblem" class="identity-emblem" width="48" height="48"
+                    fetchpriority="high">
+                <div class="identity-titles">
+                    <span class="dept-name">NIAESB UNIUYO CHAPTER</span>
+                    <span class="faculty-name">Faculty of Engineering | University of Uyo</span>
+                </div>
+            </div>
+            <!-- Center: Navigation -->
+            <nav class="primary-nav" aria-label="Main Navigation">
+                <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span class="material-symbols-outlined">menu</span>
+                </button>
+                <div class="nav-container">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <a href="about.html" class="nav-link">About</a>
+                    <a href="programmes.html" class="nav-link">Programmes</a>
+                    <a href="staff.html" class="nav-link active" aria-current="page">Staff</a>
+                    <a href="research.html" class="nav-link">Research</a>
+                    <a href="students.html" class="nav-link">Students</a>
+                    <a href="library.html" class="nav-link">Library</a>
+                    <a href="news.html" class="nav-link">News &amp; Events</a>
+                    <a href="gallery.html" class="nav-link">Gallery</a>
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </div>
+            </nav>
+            <!-- Right: User Actions -->
+            <div class="header-actions">
+                <a href="login.html" class="header-action-link">Login</a>
+                <a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer"
+                    class="header-action-link">Student Portal</a>
+                <button type="button" class="header-action-link search-btn" id="siteSearchBtn"
+                    aria-label="Open website search">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="staff-section" aria-label="Faculty and Staff Directory">
+            <!-- Header Area -->
+            <div class="staff-header-area">
+                <div>
+                    <div class="staff-badge-row">
+                        <span class="material-symbols-outlined" style="font-size: 16px;">badge</span>
+                        <span>Department Faculty & Personnel</span>
+                    </div>
+                    <h1 class="staff-page-title fh-intro">Staff Directory</h1>
+                </div>
+                <p class="staff-header-lead">
+                    Explore our distinguished faculty members, technical experts, and administrative staff dedicated to
+                    pioneering agricultural and biosystems engineering research and education at the University of Uyo.
+                </p>
+            </div>
+
+            <!-- Advanced Search and Multi-Facet Filter Bar -->
+            <div class="filter-bar-card">
+                <div class="filter-top-row">
+                    <!-- Category / Role Pills -->
+                    <div class="category-pills-row">
+                        <button class="filter-pill active" id="filter-all" onclick="filterStaffCategory('all')">All
+                            Personnel</button>
+                        <button class="filter-pill inactive" id="filter-academic"
+                            onclick="filterStaffCategory('academic')">Academic Staff</button>
+                        <button class="filter-pill inactive" id="filter-technical"
+                            onclick="filterStaffCategory('technical')">Technical Staff</button>
+                        <button class="filter-pill inactive" id="filter-admin"
+                            onclick="filterStaffCategory('admin')">Administrative Staff</button>
+                    </div>
+
+                    <!-- Live Search Input -->
+                    <div class="search-input-box">
+                        <span class="search-input-icon material-symbols-outlined">search</span>
+                        <input class="search-input-field" id="staff-search" type="text"
+                            placeholder="Search by name, course, or keyword..." oninput="applyFilters()">
+                    </div>
+                </div>
+
+                <!-- Advanced Secondary Facets Dropdowns -->
+                <div class="filter-dropdowns-grid">
+                    <div>
+                        <label class="dropdown-label" for="filter-rank">Academic Rank</label>
+                        <select class="dropdown-select" id="filter-rank" onchange="applyFilters()">
+                            <option value="all">All Ranks / Designations</option>
+                            <option value="Professor">Professor</option>
+                            <option value="Senior Lecturer">Senior Lecturer</option>
+                            <option value="Lecturer I">Lecturer I</option>
+                            <option value="Chief Technical Officer">Chief Technical Officer</option>
+                            <option value="Senior Laboratory Technologist">Senior Laboratory Technologist</option>
+                            <option value="Administrative">Administrative Officer</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="dropdown-label" for="filter-spec">Research Specialization</label>
+                        <select class="dropdown-select" id="filter-spec" onchange="applyFilters()">
+                            <option value="all">All Specializations</option>
+                            <option value="Soil & Water">Soil & Water Engineering</option>
+                            <option value="Farm Power">Farm Power & Machinery</option>
+                            <option value="Food Processing">Food Processing & Storage</option>
+                            <option value="Structures">Structures & Environmental</option>
+                            <option value="Renewable Energy">Renewable Energy</option>
+                            <option value="Workshop">Workshop & Fabrication</option>
+                            <option value="Administration">Administration & Records</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="dropdown-label" for="filter-course">Courses Taught</label>
+                        <select class="dropdown-select" id="filter-course" onchange="applyFilters()">
+                            <option value="all">All Courses</option>
+                            <option value="ABE 511">ABE 511 (Hydrology & Irrigation)</option>
+                            <option value="ABE 412">ABE 412 (Tractor Power & Ergonomics)</option>
+                            <option value="ABE 521">ABE 521 (Food Process Engineering)</option>
+                            <option value="ABE 422">ABE 422 (Farm Structures & Environment)</option>
+                            <option value="ABE 531">ABE 531 (Solar & Biomass Energy)</option>
+                            <option value="ABE 311">ABE 311 (Engineering Workshop Practice)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="dropdown-label" for="filter-availability">Availability Status</label>
+                        <select class="dropdown-select" id="filter-availability" onchange="applyFilters()">
+                            <option value="all">Any Status</option>
+                            <option value="Available">Available Today</option>
+                            <option value="In Lab/Workshop">In Lab / Workshop</option>
+                            <option value="In Senate Meeting">In Senate Meeting</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Staff Grid -->
+            <div class="staff-cards-grid" id="staff-grid">
+                <!-- Card 1: Prof. E. E. Akpan -->
+                <div class="staff-card" data-category="academic" data-rank="Professor" data-spec="Soil & Water"
+                    data-course="ABE 511" data-availability="Available" data-name="prof e e akpan"
+                    data-specialization="soil water hydrology irrigation hod">
+                    <div>
+                        <div class="staff-img-container">
+                            <img class="staff-img"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6yRWiuW0FZXyH1IFGyEp8dCH2FRCqCKjCOXPsTcjS_ounuovyfJE-m2gN3Y5b51I01hCJCWX7ex0LwSxJEwqIVSS-iu7bpLMVtN4aHJpOu6E8x0AkJWOopgfk8_j4pIs5RGXeAoKQw3WarYeto5NtTbMVtGP9FGN-miywJ1IypHQaKgIDDGokiQimz46_gpPghWO1T6lCjndhl_JKTvdZaySxGOC4l2txUWIKEkupQCxPapgBFISSRw"
+                                alt="Prof. E. E. Akpan" width="400" height="400" loading="lazy" decoding="async">
+                            <div class="role-badge-overlay badge-hod">HOD</div>
+                            <div class="availability-tag-overlay">
+                                <span class="status-dot dot-green"></span> Available Today
+                            </div>
+                        </div>
+                        <div class="staff-card-content">
+                            <span class="staff-card-spec">Soil & Water Engineering</span>
+                            <h3 class="staff-card-name">Prof. E. E. Akpan</h3>
+                            <p class="staff-card-qual">Ph.D, COREN, MNSE, FNIAE</p>
+                            <p class="staff-card-snippet">Specializing in watershed hydrology, irrigation systems, and
+                                sustainable soil conservation management in tropical climates.</p>
+                        </div>
+                    </div>
+                    <div class="staff-card-footer">
+                        <span class="staff-office-text">Town Campus, Office 102</span>
+                        <button class="view-profile-btn" type="button"
+                            onclick="openProfile('Prof. E. E. Akpan', 'Head of Department / Professor of Soil & Water Engineering', 'Ph.D (Ife), COREN Reg., MNSE, FNIAE', 'e.akpan@uniuyo.edu.ng', '+234 802 123 4567', 'Soil & Water Engineering, Hydrology, Irrigation Management, Climate Adaptation.', 'Prof. E. E. Akpan holds a Ph.D in Soil and Water Engineering from the prestigious Obafemi Awolowo University and has over 25 years of teaching and research experience. He currently leads the Department of Agricultural and Biosystems Engineering at the University of Uyo, driving innovative research in watershed management and sustainable agricultural practices across West Africa.', 'Professor', 'Soil & Water', 'Available Today, 10:00 AM - 2:00 PM', ['ABE 511: Hydrology & Drainage Engineering', 'ABE 513: Irrigation Systems Design', 'ABE 801: Advanced Watershed Management (Postgraduate)'], ['Sustainable Drainage Networks in Tropical Rainforests (TETFUND 2023)', 'Climate-Smart Irrigation Models for Smallholder Farmers (2021-2024)'], ['Akpan, E. E., & Umoh, M. S. (2023). Hydrological assessment of tropical watersheds under changing climate. Journal of Agricultural Engineering Research, 45(2), 112-128.', 'Akpan, E. E. et al. (2021). Performance evaluation of drip irrigation systems in Akwa Ibom State. NIAE Transactions, 33(1), 45-58.'], 'Ph.D. Supervision: 6 Completed, 4 In Progress | M.Eng. Supervision: 14 Completed, 3 In Progress')">
+                            <span>View Profile</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Prof. I. N. Etuk -->
+                <div class="staff-card" data-category="academic" data-rank="Professor" data-spec="Farm Power"
+                    data-course="ABE 412" data-availability="In Lab/Workshop" data-name="prof i n etuk"
+                    data-specialization="farm power machinery mechanization">
+                    <div>
+                        <div class="staff-img-container">
+                            <img class="staff-img"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIhNzX2PfW67Z3nkppCucS9O26jEDmTkfuFFBZ0ZP5lyq6v3mzhnfIQsfNtYvfsB4Pd3-Xr_hCu2fjzATXbdS1OVhtc_hHP8SfyTv1OcGHw2gWBnBgoteZqEBb2tuvmKQKAd3e7WRD4Ei75OZyKABlIfNdlFfwK8FYek6uuZ5AWZNYfykTGKpsLJPKj4EmZiETxC8BPcvjoVFTM-mn2DW16tdVqWM4RVFjzNHYi7WWG8uSXRuOrVWGaQ"
+                                alt="Prof. I. N. Etuk" width="400" height="400" loading="lazy" decoding="async">
+                            <div class="availability-tag-overlay">
+                                <span class="status-dot dot-amber"></span> In Lab / Workshop
+                            </div>
+                        </div>
+                        <div class="staff-card-content">
+                            <span class="staff-card-spec">Farm Power & Machinery</span>
+                            <h3 class="staff-card-name">Prof. I. N. Etuk</h3>
+                            <p class="staff-card-qual">Ph.D, COREN, MNSE</p>
+                            <p class="staff-card-snippet">Expert in tractor testing, tillage dynamics, design of
+                                agricultural power units, and rural mechanization strategies.</p>
+                        </div>
+                    </div>
+                    <div class="staff-card-footer">
+                        <span class="staff-office-text">Town Campus, Office 105</span>
+                        <button class="view-profile-btn" type="button"
+                            onclick="openProfile('Prof. I. N. Etuk', 'Professor of Farm Power & Machinery', 'Ph.D, COREN, MNSE', 'i.etuk@uniuyo.edu.ng', '+234 803 234 5678', 'Farm Power, Tractor Performance, Agricultural Mechanization, Ergonomics.', 'Prof. I. N. Etuk has published extensively on tractor testing and ergonomic evaluations of farm machinery in tropical farming systems. He mentors numerous postgraduate students and consults for agro-industrial firms across Nigeria.', 'Professor', 'Farm Power', 'Mon, Wed: 1:00 PM - 4:00 PM', ['ABE 412: Tractor Power & Implement Design', 'ABE 512: Agricultural Machinery Management', 'ABE 803: Advanced Farm Power Systems'], ['Ergonomic Assessment of Locally Fabricated Tillers (TETFUND 2022)', 'Bio-fuel Powered Tractor Retrofitting Initiative'], ['Etuk, I. N., & Udofia, K. O. (2022). Evaluation of draft requirements for secondary tillage implements. African Journal of Agricultural Technology, 19(3), 88-104.'], 'Ph.D. Supervision: 4 Completed, 3 In Progress | M.Eng. Supervision: 11 Completed, 2 In Progress')">
+                            <span>View Profile</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Dr. (Mrs.) M. S. Umoh -->
+                <div class="staff-card" data-category="academic" data-rank="Senior Lecturer" data-spec="Food Processing"
+                    data-course="ABE 521" data-availability="Available" data-name="dr mrs m s umoh"
+                    data-specialization="food processing storage postharvest">
+                    <div>
+                        <div class="staff-img-container">
+                            <img class="staff-img"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpb7SnLaMpX8JWUcuFS-_mQsHw_A7U-U7QXcbB3k0E_FJ_O8pEX6EOU5xSWiraIYPGeJiKsCL2w5wkwOC60FBjq7oysqPqvh5-swTGPz6ZNhRo9DA-QQnLCnMs7-WUs_aVSYMJZ4ikzgfXfiguvIvjAAaIxC4J76L2dxDnG5YyOXbR2aw24VmPwaAKr_s4gizBtR267z7RU2AjBQXJo3qjEM0OiTkArWIAZVQFGtwejRUZmiRuQb9_Vg"
+                                alt="Dr. (Mrs.) M. S. Umoh" width="400" height="400" loading="lazy" decoding="async">
+                            <div class="availability-tag-overlay">
+                                <span class="status-dot dot-green"></span> Available Today
+                            </div>
+                        </div>
+                        <div class="staff-card-content">
+                            <span class="staff-card-spec">Food Processing & Storage</span>
+                            <h3 class="staff-card-name">Dr. (Mrs.) M. S. Umoh</h3>
+                            <p class="staff-card-qual">Ph.D, COREN, MNSE</p>
+                            <p class="staff-card-snippet">Specializing in post-harvest technology, food dehydration
+                                kinetics, quality control, and cold chain preservation.</p>
+                        </div>
+                    </div>
+                    <div class="staff-card-footer">
+                        <span class="staff-office-text">Town Campus, Office 108</span>
+                        <button class="view-profile-btn" type="button"
+                            onclick="openProfile('Dr. (Mrs.) M. S. Umoh', 'Senior Lecturer / Food Processing & Storage Specialist', 'Ph.D, COREN, MNSE', 'm.umoh@uniuyo.edu.ng', '+234 805 345 6789', 'Post-Harvest Engineering, Food Rheology, Thermal Processing, Quality Assurance.', 'Dr. (Mrs.) M. S. Umoh earned her doctorate focusing on novel preservation methods for indigenous tropical crops. She leads several research grants aimed at reducing post-harvest losses among smallholder farmers in the Niger Delta region.', 'Senior Lecturer', 'Food Processing', 'Tue, Thu: 10:00 AM - 1:00 PM', ['ABE 521: Food Process Engineering', 'ABE 421: Post-Harvest Technology', 'ABE 805: Food Rheology & Packaging'], ['Solar-Assisted Hybrid Drying Technologies for Cassava and Yam (World Bank ACE 2023)', 'Cold Chain Logistics for Artisanal Fisheries in Akwa Ibom'], ['Umoh, M. S., & Akpan, E. E. (2023). Thin-layer drying kinetics of tropical root crops under convective solar driers. Journal of Food Processing and Preservation, 47(4), e17892.'], 'Ph.D. Supervision: 2 Completed, 3 In Progress | M.Eng. Supervision: 8 Completed, 4 In Progress')">
+                            <span>View Profile</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 4: Engr. Dr. K. O. Udofia -->
+                <div class="staff-card" data-category="academic" data-rank="Senior Lecturer" data-spec="Structures"
+                    data-course="ABE 422" data-availability="In Senate Meeting" data-name="engr dr k o udofia"
+                    data-specialization="structures environmental engineering green buildings">
+                    <div>
+                        <div class="staff-img-container">
+                            <img class="staff-img"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGdesy5ODw66IY2Wnb-plnXE8m51yzMa4WZEQidzmXLq5d8zCsrep7wA87gMfcYRmBrgYepUtFSI9eaMwWGJPw-MYLiCT-fTsmZlohVAjQPnNRL95ymd8IS7npOO3a-cme5ojYdeHOIyG1kf1scUlom2E8Nm-bnMRu_hknzXU3tDKJw83PLIkSpmYwYLW1Ir-xrm1-NisA-bg7L4d1Xqir7I1i0OR4-81rvt9hlpFL8PBIuk9Yg6rNug"
+                                alt="Engr. Dr. K. O. Udofia" width="400" height="400" loading="lazy" decoding="async">
+                            <div class="availability-tag-overlay">
+                                <span class="status-dot dot-amber"></span> In Senate Meeting
+                            </div>
+                        </div>
+                        <div class="staff-card-content">
+                            <span class="staff-card-spec">Structures & Environmental</span>
+                            <h3 class="staff-card-name">Engr. Dr. K. O. Udofia</h3>
+                            <p class="staff-card-qual">Ph.D, COREN, MNSE</p>
+                            <p class="staff-card-snippet">Expert in farm structures, livestock housing thermodynamics,
+                                environmental control, and sustainable building materials.</p>
+                        </div>
+                    </div>
+                    <div class="staff-card-footer">
+                        <span class="staff-office-text">Town Campus, Office 110</span>
+                        <button class="view-profile-btn" type="button"
+                            onclick="openProfile('Engr. Dr. K. O. Udofia', 'Senior Lecturer / Structures & Environmental', 'Ph.D, COREN, MNSE', 'k.udofia@uniuyo.edu.ng', '+234 807 456 7890', 'Agricultural Structures, Indoor Air Quality, Structural Analysis, Bio-materials.', 'Engr. Dr. K. O. Udofia specializes in environmental control systems for livestock housing and the structural performance of alternative bio-composites. He is actively involved in training undergraduate engineering candidates in structural design software.', 'Senior Lecturer', 'Structures', 'Fri: 9:00 AM - 12:00 PM', ['ABE 422: Farm Structures & Environment', 'ABE 522: Environmental Control in Agriculture', 'ABE 515: Computer-Aided Design in Engineering'], ['Eco-friendly Agro-Housing Materials from Agro-Waste Fibers (TETFUND 2021-2023)'], ['Udofia, K. O. et al. (2022). Thermal comfort analysis of poultry housing retrofitted with local composite insulation. Biosystems Engineering Direct, 14(2), 201-215.'], 'Ph.D. Supervision: 1 Completed, 2 In Progress | M.Eng. Supervision: 7 Completed, 3 In Progress')">
+                            <span>View Profile</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 5: Dr. A. P. Nwachukwu -->
+                <div class="staff-card" data-category="academic" data-rank="Lecturer I" data-spec="Renewable Energy"
+                    data-course="ABE 531" data-availability="Available" data-name="dr a p nwachukwu"
+                    data-specialization="renewable energy biomass solar drying">
+                    <div>
+                        <div class="staff-img-container">
+                            <img class="staff-img"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwNaQCQD7VjwN9iTMzwlIhsIErKcQf7k9NJyu8bd2hSa1MmEab4mfGRtQ-cXXDr_Nx-l8Zd-OkbbVLV9HmGIaMM33VNCYiWRW9q-szQ0vrZi8AZPZnivlmwn9QUNf4R5CFeeoxhJ6wVundxYHn9-Iu5LTpPPaA4CTu4HKG_-WzXl_801cnPxvh9JOprpmU0HdNpp6R7KCxUXhsbj2thkuK-v1rT_IdPIz8F3CsWzXxtV-tu2tWz96Kew"
+                                alt="Dr. A. P. Nwachukwu" width="400" height="400" loading="lazy" decoding="async">
+                            <div class="availability-tag-overlay">
+                                <span class="status-dot dot-green"></span> Available Today
+                            </div>
+                        </div>
+                        <div class="staff-card-content">
+                            <span class="staff-card-spec">Renewable Energy & Power</span>
+                            <h3 class="staff-card-name">Dr. A. P. Nwachukwu</h3>
+                            <p class="staff-card-qual">Ph.D, COREN, MNSE</p>
+                            <p class="staff-card-snippet">Specializing in solar thermal systems, biomass gasification,
+                                biogas generation, and rural electrification models.</p>
+                        </div>
+                    </div>
+                    <div class="staff-card-footer">
+                        <span class="staff-office-text">Town Campus, Office 112</span>
+                        <button class="view-profile-btn" type="button"
+                            onclick="openProfile('Dr. A. P. Nwachukwu', 'Lecturer I / Renewable Energy Systems', 'Ph.D, COREN, MNSE', 'a.nwachukwu@uniuyo.edu.ng', '+234 809 567 8901', 'Solar Energy, Biomass Conversion, Biogas Digesters, Energy Efficiency.', 'Dr. A. P. Nwachukwu focuses on decentralized renewable energy technologies tailored for agro-processing clusters in rural communities. He has pioneered several prototype solar dryers currently deployed across local farming cooperatives.', 'Lecturer I', 'Renewable Energy', 'Mon, Thu: 11:00 AM - 2:00 PM', ['ABE 531: Renewable Energy Resources & Application', 'ABE 432: Biomass & Biogas Technology', 'ABE 302: Thermodynamics & Heat Transfer'], ['Decentralized Solar PV Mini-Grids for Agro-Clusters (UNDP / TETFUND 2023)'], ['Nwachukwu, A. P. et al. (2023). Performance analysis of continuous-feed biogas digesters using agricultural waste. Renewable Energy Focus, 48(1), 115-127.'], 'Ph.D. Supervision: 0 Completed, 2 In Progress | M.Eng. Supervision: 4 Completed, 3 In Progress')">
+                            <span>View Profile</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 6: Mr. Effiong Edet -->
+                <div class="staff-card" data-category="technical" data-rank="Chief Technical Officer"
+                    data-spec="Workshop" data-course="ABE 311" data-availability="In Lab/Workshop"
+                    data-name="mr effiong edet" data-specialization="technical workshop machinist fabrication">
+                    <div>
+                        <div class="staff-img-container">
+                            <img class="staff-img"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAEWYvI90pmgzrNOdGSFO1f4EIBfilEXEvA8yWvJN2Bqd8h8YPXhQjLM-5rt-AI7qJR9tWqR2XGBi-Ue9Tzm_8BVRiBUXkLTBmoOm4WK9nQnCWLwZV9DgXGwF5fzqRMQuO6FduxlZk_QhuQ43RM9vY6InOr_zISJQk6Zg9QDnc9nOKGFlQlTKGndbxU2F-U9f-JRtLjdPSPlrKoSgeki4p_WyFMxhrtPdBHSK6X5kDTkz8Bi72ZTTSxw"
+                                alt="Mr. Effiong Edet" width="400" height="400" loading="lazy" decoding="async">
+                            <div class="role-badge-overlay badge-tech">Technical</div>
+                            <div class="availability-tag-overlay">
+                                <span class="status-dot dot-amber"></span> In Lab / Workshop
+                            </div>
+                        </div>
+                        <div class="staff-card-content">
+                            <span class="staff-card-spec">Workshop & Fabrication</span>
+                            <h3 class="staff-card-name">Mr. Effiong Edet</h3>
+                            <p class="staff-card-qual">HND, ANCOREN, Chief Tech. Officer</p>
+                            <p class="staff-card-snippet">Expert in machine tool operation, metal fabrication, welding
+                                technology, and maintenance of departmental machinery.</p>
+                        </div>
+                    </div>
+                    <div class="staff-card-footer">
+                        <span class="staff-office-text">Engineering Workshop</span>
+                        <button class="view-profile-btn" type="button"
+                            onclick="openProfile('Mr. Effiong Edet', 'Chief Technical Officer / Workshop Supervisor', 'HND (Mech/Prod), ANCOREN', 'effiong.edet@uniuyo.edu.ng', '+234 802 678 9012', 'Machine Tool Operation, CNC Machining, Metal Fabrication, Workshop Safety.', 'Mr. Effiong Edet brings over 20 years of hands-on industrial and academic workshop experience. He supervises the practical fabrication sessions for undergraduate engineering students and maintains all heavy laboratory equipment.', 'Chief Technical Officer', 'Workshop', 'Daily: 8:00 AM - 4:00 PM (Workshop 1)', ['ABE 311: Engineering Workshop Practice I', 'ABE 312: Machine Shop Technology Practical', 'ABE 411: Agricultural Machinery Practical'], ['Departmental CNC Machine Tool Upgrade and Calibration Project'], ['Edet, E. (2020). Modern workshop safety practices in Nigerian universities. Journal of Technical Education & Training, 11(2), 45-50.'], 'Supervises practical sessions for all B.Eng. student cohorts annually.')">
+                            <span>View Profile</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 7: Mrs. Grace Bassey -->
+                <div class="staff-card" data-category="admin" data-rank="Administrative" data-spec="Administration"
+                    data-course="all" data-availability="Available" data-name="mrs grace bassey"
+                    data-specialization="administrative secretary records">
+                    <div>
+                        <div class="staff-img-container">
+                            <img class="staff-img"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC2t4OIoEi_63CI4re9KCZVRc9KjiSBJVpOIiOhck5xI-_8L6yeN9l-EtVsNrs9LpQtEbNpE6jKxuD80f2jS2mg5vd8MHTKWsIRsZbLhHjtdMf3vwRd1D2EZwODhtLxo-KD5DHAnv5N_AwwsdEmXclFmSDr_NjovBBWJMQ7DebBhRX6KXykyRNjltWNE4S3qpCzzpZl8Sh9OLttId9sRoKsUVXv6MsOIgeawmSROSRe87eRBgK4HIDuWQ"
+                                alt="Mrs. Grace Bassey" width="400" height="400" loading="lazy" decoding="async">
+                            <div class="role-badge-overlay badge-admin">Admin</div>
+                            <div class="availability-tag-overlay">
+                                <span class="status-dot dot-green"></span> Available Today
+                            </div>
+                        </div>
+                        <div class="staff-card-content">
+                            <span class="staff-card-spec">Departmental Administration</span>
+                            <h3 class="staff-card-name">Mrs. Grace Bassey</h3>
+                            <p class="staff-card-qual">B.Sc, Principal Admin Officer</p>
+                            <p class="staff-card-snippet">Overseeing student records, academic board correspondence,
+                                departmental scheduling, and general administrative workflows.</p>
+                        </div>
+                    </div>
+                    <div class="staff-card-footer">
+                        <span class="staff-office-text">Departmental Office</span>
+                        <button class="view-profile-btn" type="button"
+                            onclick="openProfile('Mrs. Grace Bassey', 'Principal Assistant Registrar / Departmental Officer', 'B.Sc (Pub. Admin)', 'grace.bassey@uniuyo.edu.ng', '+234 803 789 0123', 'Academic Administration, Student Records, Personnel Management, Correspondence.', 'Mrs. Grace Bassey coordinates day-to-day administrative operations within the department, serving as the primary liaison between students, faculty, and the university registry.', 'Administrative Officer', 'Administration', 'Mon-Fri: 8:00 AM - 4:00 PM', ['General Student Administration & Clearance', 'Departmental Board Secretarial Duties'], ['University of Uyo E-Transcripts and Records Digitization Initiative'], ['Bassey, G. (2019). Administrative efficiency in Nigerian tertiary institutions. Public Admin Review, 8(1), 32-41.'], 'Manages all student registration records and transcripts processing.')">
+                            <span>View Profile</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 8: Engr. Dr. V. O. Essien -->
+                <div class="staff-card" data-category="academic" data-rank="Lecturer I" data-spec="Soil & Water"
+                    data-course="ABE 511" data-availability="Available" data-name="engr dr v o essien"
+                    data-specialization="soil water drainage hydrology">
+                    <div>
+                        <div class="staff-img-container">
+                            <img class="staff-img"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuB93VM7P3cUpW7fAEVZDGaUxbtf8x2XK8zhKqOp0fKzjq7-gMSj0qxKMlbeaB8-enule6369hf2KTbRZ-TtrLb-7OWxUNMVzgV8o1mDLsRhplbD6rSitWICgThfcsisEwpKrluuqx4b-DW3G6De43GJYG0HRMd1wlAhl-0qR3AcdoAbJDpxHHG70MCxfcnAUi3mGKuoZU3My4Y7WthcIw0fgowvEmP0buOp7xgeFpkXO30Ez9PQn3HnSQ"
+                                alt="Engr. Dr. V. O. Essien" width="400" height="400" loading="lazy" decoding="async">
+                            <div class="availability-tag-overlay">
+                                <span class="status-dot dot-green"></span> Available Today
+                            </div>
+                        </div>
+                        <div class="staff-card-content">
+                            <span class="staff-card-spec">Soil & Water Engineering</span>
+                            <h3 class="staff-card-name">Engr. Dr. V. O. Essien</h3>
+                            <p class="staff-card-qual">Ph.D, COREN, MNSE</p>
+                            <p class="staff-card-snippet">Specializing in drainage engineering, groundwater hydrology,
+                                erosion control, and computer modeling of water systems.</p>
+                        </div>
+                    </div>
+                    <div class="staff-card-footer">
+                        <span class="staff-office-text">Town Campus, Office 106</span>
+                        <button class="view-profile-btn" type="button"
+                            onclick="openProfile('Engr. Dr. V. O. Essien', 'Lecturer I / Soil & Water Engineering', 'Ph.D, COREN, MNSE', 'v.essien@uniuyo.edu.ng', '+234 805 890 1234', 'Drainage Design, Groundwater Hydrology, Erosion Control, GIS Applications.', 'Engr. Dr. V. O. Essien conducts cutting-edge research on gully erosion mitigation techniques and sustainable drainage networks in tropical rainforest zones.', 'Lecturer I', 'Soil & Water', 'Wed, Fri: 1:00 PM - 4:00 PM', ['ABE 511: Hydrology & Drainage Engineering', 'ABE 413: Soil & Water Conservation Engineering', 'ABE 519: GIS Applications in Agriculture'], ['Gully Erosion Mapping and Mitigation Models in Akwa Ibom State (TETFUND 2022-2024)'], ['Essien, V. O. et al. (2023). GIS-based watershed prioritization for erosion control in Niger Delta. Journal of Hydrology and Environment, 29(2), 140-155.'], 'Ph.D. Supervision: 0 Completed, 1 In Progress | M.Eng. Supervision: 3 Completed, 2 In Progress')">
+                            <span>View Profile</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 9: Mr. Aniekan Udo -->
+                <div class="staff-card" data-category="technical" data-rank="Senior Laboratory Technologist"
+                    data-spec="Soil & Water" data-course="ABE 311" data-availability="In Lab/Workshop"
+                    data-name="mr aniekan udo" data-specialization="laboratory technologist soil food testing">
+                    <div>
+                        <div class="staff-img-container">
+                            <img class="staff-img"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_OWj40mHczIzu3ZGZ2gf3tL9MkwU3Dpe7gEey5Hzrskd7OeZU1730nuffizcGzA-uTzYWT1wgwiXTtvbdLlsB4AGW0GssJTUQkmD52o4Noc8j4gsSj-HoYQWlHiXcnq8zpo1qH0LALlhv0Guar2jc5j6Je0FcDfmpGV0_l_Jr3lTtr8eNAOtR0DYyLtXp_5pBBzwuwQ0gJizov3KAaKIY7FDqvUK-k7Sd3uqF8F-EkwMPBIqZ8kjv8A"
+                                alt="Mr. Aniekan Udo" width="400" height="400" loading="lazy" decoding="async">
+                            <div class="role-badge-overlay badge-tech">Technical</div>
+                            <div class="availability-tag-overlay">
+                                <span class="status-dot dot-amber"></span> In Lab / Workshop
+                            </div>
+                        </div>
+                        <div class="staff-card-content">
+                            <span class="staff-card-spec">Laboratories & Testing</span>
+                            <h3 class="staff-card-name">Mr. Aniekan Udo</h3>
+                            <p class="staff-card-qual">B.Sc, AIMLT, Senior Tech</p>
+                            <p class="staff-card-snippet">Managing laboratory assays, physical-chemical testing of
+                                soils, and assisting undergraduate experimental research.</p>
+                        </div>
+                    </div>
+                    <div class="staff-card-footer">
+                        <span class="staff-office-text">Soil & Food Laboratory</span>
+                        <button class="view-profile-btn" type="button"
+                            onclick="openProfile('Mr. Aniekan Udo', 'Senior Laboratory Technologist', 'B.Sc, AIMLT', 'aniekan.udo@uniuyo.edu.ng', '+234 808 901 2345', 'Analytical Chemistry, Soil Physics Testing, Laboratory Quality Control, Safety.', 'Mr. Aniekan Udo ensures compliance with standard testing protocols across all departmental laboratories and assists researchers with accurate analytical data collection.', 'Senior Laboratory Technologist', 'Soil & Water', 'Mon-Fri: 9:00 AM - 3:00 PM (Soil Lab)', ['ABE 311: Engineering Lab Practice', 'ABE 411: Soil & Water Laboratory Practical'], ['Laboratory Spectrophotometer Upgrade and ISO Compliance Audit'], ['Udo, A. (2021). Comparative chemical analysis of tropical soils in Akwa Ibom. Journal of Agricultural Science and Technology, 12(3), 67-78.'], 'Assists postgraduate researchers with laboratory testing and sample assays.')">
+                            <span>View Profile</span>
+                            <span class="material-symbols-outlined" style="font-size: 16px;">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Empty State for Search (Hidden by default) -->
+            <div class="empty-state-box hidden" id="no-results">
+                <span class="material-symbols-outlined empty-state-icon">search_off</span>
+                <h3 class="empty-state-title">No faculty members found</h3>
+                <p class="empty-state-desc">Try adjusting your search query, rank, or category filters.</p>
+            </div>
+        </section>
+
+        <!-- Comprehensive Interactive Profile Modal / Drawer -->
+        <div class="profile-modal-backdrop opacity-0 pointer-events-none" id="profile-modal">
+            <div class="modal-content-box scale-95" id="modal-content-box">
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <div class="modal-header-left">
+                        <div class="modal-avatar-circle">
+                            <span class="material-symbols-outlined" style="font-size: 24px;">person</span>
+                        </div>
+                        <div>
+                            <span class="modal-header-eyebrow">Comprehensive Staff Profile</span>
+                            <h3 class="modal-header-name" id="modal-name">Staff Name</h3>
+                        </div>
+                    </div>
+                    <button class="modal-close-btn" type="button" onclick="closeProfile()" aria-label="Close Profile">
+                        <span class="material-symbols-outlined" style="font-size: 22px;">close</span>
+                    </button>
+                </div>
+
+                <!-- Modal Scrollable Body -->
+                <div class="modal-body-scroll">
+                    <div class="modal-intro-grid">
+                        <div>
+                            <div class="modal-img-container">
+                                <img class="staff-img" id="modal-img"
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZEHb4tawpXf-WtOM90OFkRipoj1YE7yqv-qLouQqrOcPEmZD0KP2K3IPkfP2Q8xjdbLwbMqVfvduG5Pi_ndOkoD-wyYo0_4SfUsm-PSQUWKbIvUbmzYiP6MHIi-99GgeVMbcwFzfKhX1jIZ34gIBuCnaPQOL93smjyUkZFTkz-AyqCa9bKytZVqfMpwjEEPLViA2SEuiTJWGBA1hKPo1zFci7Ow9uS-nh19dFMeTGlV8sDOUP5SqdJQ"
+                                    alt="Staff Portrait" width="400" height="400" loading="lazy" decoding="async">
+                            </div>
+                            <div class="modal-office-hours-box">
+                                <span class="modal-office-label">Office Availability & Hours</span>
+                                <p class="modal-office-val">
+                                    <span class="material-symbols-outlined"
+                                        style="font-size: 16px; color: var(--secondary);">schedule</span>
+                                    <span id="modal-office-hours">Mon, Wed: 10:00 AM - 2:00 PM</span>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="modal-intro-right">
+                            <div class="modal-field-group">
+                                <label>Designation / Academic Rank</label>
+                                <p class="modal-field-val" id="modal-title">Position / Title</p>
+                            </div>
+                            <div class="modal-field-group">
+                                <label>Qualifications & Professional Memberships</label>
+                                <p class="modal-field-sub" id="modal-qual">Ph.D, COREN, MNSE</p>
+                            </div>
+                            <div class="modal-contact-chips">
+                                <a class="modal-chip" href="#" id="modal-email-link">
+                                    <span class="material-symbols-outlined" style="font-size: 16px;">mail</span>
+                                    <span id="modal-email">email@uniuyo.edu.ng</span>
+                                </a>
+                                <span class="modal-chip">
+                                    <span class="material-symbols-outlined" style="font-size: 16px;">call</span>
+                                    <span id="modal-phone">+234 800 000 0000</span>
+                                </span>
+                            </div>
+                            <div>
+                                <h4 class="modal-section-h4" style="margin-top: 0.5rem;">Areas of Specialization</h4>
+                                <div class="modal-spec-box" id="modal-specialization">
+                                    Specialization areas listed here...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Biography -->
+                    <div>
+                        <h4 class="modal-section-h4">
+                            <span class="material-symbols-outlined">person_book</span>
+                            <span>Biography & Background</span>
+                        </h4>
+                        <p class="modal-bio-text" id="modal-bio">
+                            Detailed biography text goes here...
+                        </p>
+                    </div>
+
+                    <!-- Two Column Details: Courses & Research / Grants -->
+                    <div class="modal-2col-grid">
+                        <div class="modal-info-card">
+                            <h4 class="modal-section-h4">
+                                <span class="material-symbols-outlined">school</span>
+                                <span>Courses Taught</span>
+                            </h4>
+                            <ul class="modal-list" id="modal-courses">
+                                <li>- Undergraduate & Postgraduate courses listed here</li>
+                            </ul>
+                        </div>
+                        <div class="modal-info-card">
+                            <h4 class="modal-section-h4">
+                                <span class="material-symbols-outlined">science</span>
+                                <span>Ongoing Research & Grants</span>
+                            </h4>
+                            <ul class="modal-list" id="modal-research">
+                                <li>- TETFUND and institutional research projects</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Publications & Supervision History -->
+                    <div class="modal-2col-grid">
+                        <div class="modal-info-card">
+                            <h4 class="modal-section-h4">
+                                <span class="material-symbols-outlined">menu_book</span>
+                                <span>Selected Publications</span>
+                            </h4>
+                            <ul class="modal-list" id="modal-publications" style="font-size: 0.75rem;">
+                                <li>- Selected peer-reviewed journal articles</li>
+                            </ul>
+                        </div>
+                        <div class="modal-info-card">
+                            <h4 class="modal-section-h4">
+                                <span class="material-symbols-outlined">groups</span>
+                                <span>Postgraduate Supervision</span>
+                            </h4>
+                            <p style="font-size: 0.875rem; color: var(--on-surface-variant);" id="modal-supervision">
+                                Ph.D. and M.Eng supervision records...
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Appointment Booking / Slot Reservation Widget -->
+                    <div class="modal-appointment-box">
+                        <div class="appt-top-bar">
+                            <h4 class="modal-section-h4" style="color: var(--primary); margin-bottom: 0;">
+                                <span class="material-symbols-outlined">event_available</span>
+                                <span>Book an Appointment / Office Consultation</span>
+                            </h4>
+                            <span class="appt-badge">Direct Slot Reservation</span>
+                        </div>
+                        <p class="appt-desc">
+                            Select a preferred consultation date and time slot to reserve an appointment with this
+                            faculty member. You will receive an instant confirmation email with office directions.
+                        </p>
+                        <div class="appt-fields-grid">
+                            <div>
+                                <label class="dropdown-label" for="appt-name">Your Name</label>
+                                <input class="appt-input" id="appt-name" type="text" placeholder="Enter full name">
+                            </div>
+                            <div>
+                                <label class="dropdown-label" for="appt-date">Preferred Date</label>
+                                <input class="appt-input" id="appt-date" type="date">
+                            </div>
+                            <div>
+                                <label class="dropdown-label" for="appt-time">Time Slot</label>
+                                <select class="appt-select" id="appt-time">
+                                    <option value="10:00 AM - 11:00 AM">10:00 AM - 11:00 AM</option>
+                                    <option value="11:30 AM - 12:30 PM">11:30 AM - 12:30 PM</option>
+                                    <option value="2:00 PM - 3:00 PM">2:00 PM - 3:00 PM</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="appt-bottom-row">
+                            <input class="appt-input" id="appt-purpose" type="text"
+                                placeholder="Purpose of meeting (e.g., project guidance, course inquiry)">
+                            <button class="appt-reserve-btn" type="button" onclick="bookAppointment()">
+                                Reserve Slot
+                            </button>
+                        </div>
+                        <div class="booking-success-alert hidden" id="booking-success">
+                            <span class="material-symbols-outlined" style="font-size: 18px;">check_circle</span>
+                            <span>Appointment request successfully submitted! Confirmation sent to staff office.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="modal-footer">
+                    <span class="modal-footer-brand">University of Uyo ABE Department Portal</span>
+                    <button class="modal-close-action-btn" type="button" onclick="closeProfile()">Close Profile</button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h3>About ABE Uniuyo</h3>
+                    <p>Town Campus, P.M.B. 1017, Uyo, Akwa Ibom State, Nigeria.</p>
+                    <p>Email: abe@uniuyo.edu.ng</p>
+                    <p>Phone: +234 800 000 0000</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Accreditation</h3>
+                    <p>Fully accredited by the Council for the Regulation of Engineering in Nigeria (COREN) and National
+                        Universities Commission (NUC).</p>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer">Main
+                                Portal</a></li>
+                        <li><a href="#">Staff Portal</a></li>
+                        <li><a href="https://students.uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer">Student
+                                Portal</a></li>
+                        <li><a href="students.html">NIAESB Student Branch</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to department updates and research bulletins.</p>
+                </div>
+            </div>
+            <div class="footer-copyright">
+                &copy; 2024 Department of Agricultural and Biosystems Engineering, University of Uyo. All rights
+                reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Client-side Multi-Facet Filter and Modal Logic -->
+    <script>
+        let currentCategory = 'all';
+
+        function filterStaffCategory(category) {
+            currentCategory = category;
+            const buttons = ['all', 'academic', 'technical', 'admin'];
+            buttons.forEach(btn => {
+                const el = document.getElementById(`filter-${btn}`);
+                if (btn === category) {
+                    el.className = 'filter-pill active';
+                } else {
+                    el.className = 'filter-pill inactive';
+                }
+            });
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const query = document.getElementById('staff-search').value.toLowerCase().trim();
+            const rankFilter = document.getElementById('filter-rank').value;
+            const specFilter = document.getElementById('filter-spec').value;
+            const courseFilter = document.getElementById('filter-course').value;
+            const availFilter = document.getElementById('filter-availability').value;
+
+            const cards = document.querySelectorAll('.staff-card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const cat = card.getAttribute('data-category');
+                const rank = card.getAttribute('data-rank');
+                const spec = card.getAttribute('data-spec');
+                const course = card.getAttribute('data-course');
+                const avail = card.getAttribute('data-availability');
+                const name = card.getAttribute('data-name');
+                const special = card.getAttribute('data-specialization');
+
+                const matchesCategory = (currentCategory === 'all' || cat === currentCategory);
+                const matchesRank = (rankFilter === 'all' || rank === rankFilter);
+                const matchesSpec = (specFilter === 'all' || spec === specFilter);
+                const matchesCourse = (courseFilter === 'all' || course === courseFilter || course === 'all');
+                const matchesAvail = (availFilter === 'all' || avail === availFilter);
+
+                const matchesQuery = (name.includes(query) || special.includes(query) || (course && course.toLowerCase().includes(query)) || query === '');
+
+                if (matchesCategory && matchesRank && matchesSpec && matchesCourse && matchesAvail && matchesQuery) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            const noResultsEl = document.getElementById('no-results');
+            if (visibleCount === 0) {
+                noResultsEl.classList.remove('hidden');
+            } else {
+                noResultsEl.classList.add('hidden');
+            }
+        }
+
+        function openProfile(name, title, qual, email, phone, specialization, bio, rank, spec, officeHours, courses, research, publications, supervision) {
+            document.getElementById('modal-name').innerText = name;
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-qual').innerText = qual;
+            document.getElementById('modal-email').innerText = email;
+            document.getElementById('modal-email-link').href = `mailto:${email}`;
+            document.getElementById('modal-phone').innerText = phone;
+            document.getElementById('modal-specialization').innerText = specialization;
+            document.getElementById('modal-bio').innerText = bio;
+            document.getElementById('modal-office-hours').innerText = officeHours;
+
+            // Populate courses list
+            const coursesEl = document.getElementById('modal-courses');
+            coursesEl.innerHTML = '';
+            courses.forEach(c => {
+                const li = document.createElement('li');
+                li.className = 'modal-list-item';
+                li.innerHTML = `<span class="material-symbols-outlined" style="font-size: 14px; color: var(--primary);">check_circle</span> <span>${c}</span>`;
+                coursesEl.appendChild(li);
+            });
+
+            // Populate research list
+            const researchEl = document.getElementById('modal-research');
+            researchEl.innerHTML = '';
+            research.forEach(r => {
+                const li = document.createElement('li');
+                li.className = 'modal-list-item';
+                li.innerHTML = `<span class="material-symbols-outlined" style="font-size: 14px; color: var(--secondary);">flare</span> <span>${r}</span>`;
+                researchEl.appendChild(li);
+            });
+
+            // Populate publications
+            const pubEl = document.getElementById('modal-publications');
+            pubEl.innerHTML = '';
+            publications.forEach(p => {
+                const li = document.createElement('li');
+                li.className = 'modal-list-item';
+                li.style.alignItems = 'flex-start';
+                li.innerHTML = `<span class="material-symbols-outlined" style="font-size: 14px; color: var(--outline); margin-top: 2px;">article</span> <span>${p}</span>`;
+                pubEl.appendChild(li);
+            });
+
+            // Populate supervision
+            document.getElementById('modal-supervision').innerText = supervision;
+
+            // Reset success message
+            document.getElementById('booking-success').classList.add('hidden');
+            document.getElementById('appt-name').value = '';
+            document.getElementById('appt-purpose').value = '';
+
+            const modal = document.getElementById('profile-modal');
+            const box = document.getElementById('modal-content-box');
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-95');
+            box.classList.add('scale-100');
+        }
+
+        function closeProfile() {
+            const modal = document.getElementById('profile-modal');
+            const box = document.getElementById('modal-content-box');
+            modal.classList.add('opacity-0', 'pointer-events-none');
+            box.classList.remove('scale-100');
+            box.classList.add('scale-95');
+        }
+
+        function bookAppointment() {
+            const name = document.getElementById('appt-name').value.trim();
+            const date = document.getElementById('appt-date').value;
+            if (!name || !date) {
+                alert('Please enter your name and select a preferred date for the appointment.');
+                return;
+            }
+            document.getElementById('booking-success').classList.remove('hidden');
+            setTimeout(() => {
+                document.getElementById('booking-success').classList.add('hidden');
+            }, 5000);
+        }
+
+        window.addEventListener('click', function (e) {
+            const modal = document.getElementById('profile-modal');
+            if (e.target === modal) {
+                closeProfile();
+            }
+        });
+
+        window.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeProfile();
+            }
+        });
+    </script>
+
+    <!-- Mobile Navigation Toggle Script -->
+    <script>
+        (() => {
+            const nav = document.querySelector(".primary-nav");
+            const toggle = document.querySelector(".nav-toggle");
+            if (!nav || !toggle) return;
+
+            const icon = toggle.querySelector(".material-symbols-outlined");
+            const container = nav.querySelector(".nav-container");
+
+            const setMenuOpen = (open) => {
+                nav.classList.toggle("is-open", open);
+                if (container) {
+                    container.classList.toggle("is-open", open);
+                }
+                toggle.setAttribute("aria-expanded", String(open));
+                if (icon) {
+                    icon.textContent = open ? "close" : "menu";
+                }
+            };
+
+            toggle.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const isOpen = !nav.classList.contains("is-open");
+                setMenuOpen(isOpen);
+            });
+
+            nav.querySelectorAll(".nav-link").forEach((link) => {
+                link.addEventListener("click", () => {
+                    setMenuOpen(false);
+                });
+            });
+
+            document.addEventListener("click", (e) => {
+                if (nav.classList.contains("is-open") && !nav.contains(e.target)) {
+                    setMenuOpen(false);
+                }
+            });
+
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape" && nav.classList.contains("is-open")) {
+                    setMenuOpen(false);
+                    toggle.focus();
+                }
+            });
+
+            window.addEventListener("resize", () => {
+                if (window.innerWidth > 900 && nav.classList.contains("is-open")) {
+                    setMenuOpen(false);
+                }
+            });
+        })();
+    </script>
+    <!-- GSAP 3 Core & ScrollTrigger Plugin -->
+    <script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <!-- Central Reusable Animation Controller -->
+    <script src="js/animations.js"></script>
+
+    <script src="js/transitions.js" defer></script>
+    <script src="js/search.js" defer></script>
+</body>
+
+</html>

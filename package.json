@@ -1,0 +1,35 @@
+{
+  "name": "abe-uniuyo-portal",
+  "version": "1.0.0",
+  "description": "Backend API and portal services for the Department of Agricultural and Biosystems Engineering, University of Uyo.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js",
+    "prisma:generate": "prisma generate",
+    "prisma:push": "prisma db push",
+    "prisma:migrate": "prisma migrate dev",
+    "prisma:studio": "prisma studio"
+  },
+  "keywords": [
+    "abe-uniuyo",
+    "express",
+    "prisma",
+    "postgresql",
+    "supabase"
+  ],
+  "author": "Department of Agricultural and Biosystems Engineering, University of Uyo",
+  "license": "ISC",
+  "dependencies": {
+    "@prisma/client": "^6.3.0",
+    "@supabase/supabase-js": "^2.119.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9",
+    "prisma": "^6.3.0"
+  }
+}

@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departmental Library Login - ABE | University of Uyo</title>
+    <link rel="icon" href="assets/images/logo.jpg">
+
+    <!-- Google Fonts: Plus Jakarta Sans, Inter & Material Symbols (Preloaded & Combined) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+            rel="stylesheet">
+    </noscript>
+
+    <!-- Dedicated Page Stylesheet -->
+    <link rel="stylesheet" href="css/login/style.css?v=10.0">
+    <link rel="stylesheet" href="css/animations.css">
+    <noscript>
+        <style>
+            .fh-scroll-section:not(.fh-fade-in-down) {
+                opacity: 1 !important;
+            }
+        </style>
+    </noscript>
+
+    <!-- GSAP 3 Core & ScrollTrigger Plugin -->
+    <script src="js/gsap.min.js" defer></script>
+    <script src="js/ScrollTrigger.min.js" defer></script>
+    <!-- Central Reusable Animation Controller -->
+    <script src="js/animations.js" defer></script>
+
+    <!-- Central Authentication Service -->
+    <script src="js/auth.js?v=1.0" defer></script>
+
+    <!-- Associated JavaScript Controllers -->
+    <script src="js/login.js?v=10.0" defer></script>
+    <script src="js/transitions.js" defer></script>
+</head>
+
+<body>
+
+    <!-- FULL-SCREEN VIDEO BACKGROUND SYSTEM -->
+    <div class="gateway-video-bg-container" aria-hidden="true">
+        <!-- Dark static fallback background if video fails or cannot load -->
+        <div class="video-static-fallback"></div>
+
+        <!-- Background Video Element -->
+        <video id="gatewayBgVideo" class="gateway-bg-video" autoplay muted loop playsinline preload="auto">
+            <source src="assets/BQ_13_pindown.io_1794418169.mp4" type="video/mp4">
+        </video>
+
+        <!-- Dark semi-transparent black overlay for premium cinematic appearance -->
+        <div class="video-cinematic-scrim"></div>
+
+        <!-- Subtle gold ambient lighting to complement departmental branding -->
+        <div class="video-ambient-gold"></div>
+    </div>
+
+    <!-- 1. COMPACT INSTITUTIONAL HEADER -->
+    <header class="gateway-header">
+        <div class="gateway-header-container">
+            <a href="index.html" class="gateway-branding" aria-label="Return to Department Home">
+                <img src="assets/images/logo.jpg" alt="NIAESB UNIUYO CHAPTER Emblem" class="identity-emblem" width="46"
+                    height="46" fetchpriority="high">
+                <div class="identity-titles">
+                    <span class="dept-name">NAIESB UNIUYO CHAPTER</span>
+                    <span class="faculty-name">FACULTY OF ENGINEERING | UNIVERSITY OF UYO</span>
+                </div>
+            </a>
+            <a href="index.html" class="header-back-link" title="Back to Department Website">
+                <span class="material-symbols-outlined">arrow_back</span>
+                <span>Back to Department Website</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. MAIN HERO & SPLIT-SCREEN AUTHENTICATION GATEWAY -->
+    <main class="gateway-main">
+        <div class="gateway-split-hero" id="gatewaySplitHero">
+                <!-- LEFT SECTION — DEPARTMENTAL VISUAL & EDITORIAL -->
+                <section class="department-visual-card" aria-label="Agricultural and Biosystems Engineering Focus">
+                    <img class="visual-bg-image" width="1200" height="900" fetchpriority="high" decoding="async"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4ADPci65UJJN2xefzUuKXZPYVPzrKa90HVx3SV5JL6hddOL2ZVrtvMGxyX02x_2P26EYHIN6AHdNTb4YpRya1o5dTyNagonm8fAYW_S0QAvchp1jpcMIWPSxu78zh65iBrrrPLOpJQWhDHKTIEv-n-shiN1XNXI09c5zuX4DYpMYRIHLKfEcFP4f6jgHeSBLkj5vDXO69MK_qvgEaFZUq00Xexx3HTWzUtVboXxhd7TiKY4V3KIZSVg"
+                        alt="Agricultural and biosystems engineering tractor testing and mechanization operations at University of Uyo.">
+                    <div class="visual-overlay"></div>
+
+                    <div class="visual-content-wrapper">
+                        <!-- Introductory Label -->
+                        <div class="visual-eyebrow-badge">
+                            <span class="visual-badge-dot"></span>
+                            <span>DEPARTMENT OF AGRICULTURAL AND BIOSYSTEMS ENGINEERING</span>
+                        </div>
+
+                        <!-- Main Editorial Block -->
+                        <div class="visual-editorial-block">
+                            <div class="visual-accent-line" aria-hidden="true"></div>
+                            <h1 class="visual-main-heading fh-intro">
+                                Engineering Innovation.
+                                <span class="gold-text">Advancing Agriculture.</span>
+                            </h1>
+                            <p class="visual-supporting-desc">
+                                Connecting engineering knowledge, agricultural technology and research to create
+                                sustainable solutions for tomorrow.
+                            </p>
+
+                            <!-- Engineering Detail Indicators -->
+                            <div class="visual-meta-strip">
+                                <div class="meta-pill">
+                                    <span class="material-symbols-outlined">precision_manufacturing</span>
+                                    <span>Mechanized Systems</span>
+                                </div>
+                                <div class="meta-pill">
+                                    <span class="material-symbols-outlined">water_drop</span>
+                                    <span>Hydrological Engineering</span>
+                                </div>
+                                <div class="meta-pill">
+                                    <span class="material-symbols-outlined">verified</span>
+                                    <span>COREN Accredited</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- RIGHT SECTION — LIBRARY AUTHENTICATION CARD -->
+                <div class="auth-card-column">
+                    <div class="auth-card" aria-label="Departmental Library Authentication">
+                        <div class="auth-card-top-accent"></div>
+
+                        <!-- Two-Option Segmented Tab Switch: SIGN IN | SIGN UP -->
+                        <div class="auth-mode-tabs" role="tablist" aria-label="Authentication Type">
+                            <button type="button" class="auth-tab-btn active" id="tabSignIn" role="tab"
+                                aria-selected="true" aria-controls="panelSignIn">
+                                <span class="material-symbols-outlined">login</span>
+                                <span>Sign In</span>
+                            </button>
+                            <button type="button" class="auth-tab-btn" id="tabSignUp" role="tab" aria-selected="false"
+                                aria-controls="panelSignUp">
+                                <span class="material-symbols-outlined">person_add</span>
+                                <span>Sign Up</span>
+                            </button>
+                        </div>
+
+                        <div class="auth-card-body">
+                            <!-- ==================================================================
+                                 1. RETURNING USERS — SIGN IN PANEL
+                                 ================================================================== -->
+                            <div class="auth-panel active" id="panelSignIn" role="tabpanel" aria-labelledby="tabSignIn">
+                                <div class="auth-card-header">
+                                    <div class="auth-icon-badge" aria-hidden="true">
+                                        <span class="material-symbols-outlined">local_library</span>
+                                    </div>
+                                    <h2 class="auth-title">Departmental Library Login</h2>
+                                </div>
+
+                                <!-- Global Validation Alert Box (Sign In) -->
+                                <div class="form-alert error-alert hidden" id="formAlert" role="alert"
+                                    aria-live="polite">
+                                    <span class="material-symbols-outlined">error</span>
+                                    <div>
+                                        <strong class="alert-title">Authentication Error</strong>
+                                        <p class="alert-desc" id="formAlertMessage">Please resolve the indicated input
+                                            errors.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Sign In Form -->
+                                <form class="auth-form" id="loginForm" novalidate>
+                                    <!-- Student Email Address Input Field -->
+                                    <div class="form-group">
+                                        <label class="form-label" for="studentEmail">Institutional Student Email</label>
+                                        <div class="input-wrapper" id="emailWrapper">
+                                            <span class="material-symbols-outlined input-icon">mail</span>
+                                            <input type="email" id="studentEmail" name="studentEmail" class="form-input"
+                                                placeholder="e.g. samuel.ekong@uniuyo.edu.ng" autocomplete="email"
+                                                required aria-describedby="emailError">
+                                        </div>
+                                        <div class="inline-error-msg hidden" id="emailError" role="alert">
+                                            <span class="material-symbols-outlined error-icon">error</span>
+                                            <span id="emailErrorText">Please enter a valid email address.</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Student Registration Number Input Field -->
+                                    <div class="form-group">
+                                        <div class="label-row">
+                                            <label class="form-label" for="regNumber">Student Registration
+                                                Number</label>
+                                            <span class="label-hint">Format: 000/EG/AE/000 (Students)</span>
+                                        </div>
+                                        <div class="input-wrapper" id="regWrapper">
+                                            <span class="material-symbols-outlined input-icon">badge</span>
+                                            <input type="text" id="regNumber" name="regNumber" class="form-input"
+                                                placeholder="e.g. 123/EG/AE/024 or 19/ENG/02/099" maxlength="18" autocomplete="off"
+                                                aria-describedby="regError">
+                                        </div>
+                                        <div class="inline-error-msg hidden" id="regError" role="alert">
+                                            <span class="material-symbols-outlined error-icon">error</span>
+                                            <span id="regErrorText">Please enter a valid registration number.</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Password Input Field with Reveal Toggle & Forgot Password Link -->
+                                    <div class="form-group">
+                                        <div class="label-row">
+                                            <label class="form-label" for="signInPassword">Password</label>
+                                            <button type="button" class="forgot-password-link"
+                                                id="btnOpenForgotModal">Forgot Password?</button>
+                                        </div>
+                                        <div class="input-wrapper" id="signInPasswordWrapper">
+                                            <span class="material-symbols-outlined input-icon">lock</span>
+                                            <input type="password" id="signInPassword" name="password"
+                                                class="form-input has-toggle" placeholder="Enter your password"
+                                                autocomplete="current-password" required
+                                                aria-describedby="signInPasswordError">
+                                            <button type="button" class="pwd-toggle-btn"
+                                                aria-label="Toggle password visibility" data-target="signInPassword">
+                                                <span class="material-symbols-outlined">visibility</span>
+                                            </button>
+                                        </div>
+                                        <div class="inline-error-msg hidden" id="signInPasswordError" role="alert">
+                                            <span class="material-symbols-outlined error-icon">error</span>
+                                            <span id="signInPasswordErrorText">Password is required.</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Full-width Sign In Action Button -->
+                                    <button type="submit" class="submit-auth-btn" id="submitBtn">
+                                        <span class="material-symbols-outlined">login</span>
+                                        <span>Sign In to Library</span>
+                                    </button>
+                                </form>
+
+                                <!-- Card Footer Support Links -->
+                                <div class="auth-card-footer">
+                                    <p class="auth-help-text">
+                                        First time accessing the library gateway?
+                                        <button type="button" class="auth-switch-link" id="linkToSignUp">Create Library
+                                            Account</button>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <!-- ==================================================================
+                                 2. FIRST-TIME USERS — SIGN UP PANEL
+                                 ================================================================== -->
+                            <div class="auth-panel" id="panelSignUp" role="tabpanel" aria-labelledby="tabSignUp">
+                                <div class="auth-card-header">
+                                    <div class="auth-icon-badge" aria-hidden="true">
+                                        <span class="material-symbols-outlined">person_add</span>
+                                    </div>
+                                    <h2 class="auth-title">Create Library Account</h2>
+                                </div>
+
+                                <!-- Global Validation Alert Box (Sign Up) -->
+                                <div class="form-alert error-alert hidden" id="signUpAlert" role="alert"
+                                    aria-live="polite">
+                                    <span class="material-symbols-outlined">error</span>
+                                    <div>
+                                        <strong class="alert-title">Registration Error</strong>
+                                        <p class="alert-desc" id="signUpAlertMessage">Please resolve the indicated input
+                                            errors.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Sign Up Form -->
+                                <form class="auth-form" id="signUpForm" novalidate>
+                                    <!-- Full Name Field -->
+                                    <div class="form-group">
+                                        <label class="form-label" for="signUpFullName">Full Name (Surname First)</label>
+                                        <div class="input-wrapper" id="signUpFullNameWrapper">
+                                            <span class="material-symbols-outlined input-icon">person</span>
+                                            <input type="text" id="signUpFullName" name="fullName" class="form-input"
+                                                placeholder="e.g. Samuel K. Ekong" autocomplete="name" required
+                                                aria-describedby="signUpFullNameError">
+                                        </div>
+                                        <div class="inline-error-msg hidden" id="signUpFullNameError" role="alert">
+                                            <span class="material-symbols-outlined error-icon">error</span>
+                                            <span id="signUpFullNameErrorText">Full name is required.</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Institutional Student Email Field -->
+                                    <div class="form-group">
+                                        <label class="form-label" for="signUpEmail">Institutional Student Email
+                                            Address</label>
+                                        <div class="input-wrapper" id="signUpEmailWrapper">
+                                            <span class="material-symbols-outlined input-icon">mail</span>
+                                            <input type="email" id="signUpEmail" name="signUpEmail" class="form-input"
+                                                placeholder="e.g. samuel.ekong@uniuyo.edu.ng" autocomplete="email"
+                                                required aria-describedby="signUpEmailError">
+                                        </div>
+                                        <div class="inline-error-msg hidden" id="signUpEmailError" role="alert">
+                                            <span class="material-symbols-outlined error-icon">error</span>
+                                            <span id="signUpEmailErrorText">A valid institutional email is
+                                                required.</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Student Registration Number Field -->
+                                    <div class="form-group">
+                                        <div class="label-row">
+                                            <label class="form-label" for="signUpReg">Student Registration
+                                                Number</label>
+                                            <span class="label-hint">Format: 000/EG/AE/000 or 19/ENG/02/000</span>
+                                        </div>
+                                        <div class="input-wrapper" id="signUpRegWrapper">
+                                            <span class="material-symbols-outlined input-icon">badge</span>
+                                            <input type="text" id="signUpReg" name="signUpReg" class="form-input"
+                                                placeholder="e.g. 123/EG/AE/024 or 19/ENG/02/099" maxlength="18" autocomplete="off"
+                                                required aria-describedby="signUpRegError">
+                                        </div>
+                                        <div class="inline-error-msg hidden" id="signUpRegError" role="alert">
+                                            <span class="material-symbols-outlined error-icon">error</span>
+                                            <span id="signUpRegErrorText">Please enter a valid student registration number.</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Create Password Field -->
+                                    <div class="form-group">
+                                        <div class="label-row">
+                                            <label class="form-label" for="signUpPassword">Create Password</label>
+                                            <span class="label-hint">Min 8 characters</span>
+                                        </div>
+                                        <div class="input-wrapper" id="signUpPasswordWrapper">
+                                            <span class="material-symbols-outlined input-icon">lock</span>
+                                            <input type="password" id="signUpPassword" name="signUpPassword"
+                                                class="form-input has-toggle" placeholder="Create a secure password"
+                                                autocomplete="new-password" required minlength="8"
+                                                aria-describedby="signUpPasswordError">
+                                            <button type="button" class="pwd-toggle-btn"
+                                                aria-label="Toggle password visibility" data-target="signUpPassword">
+                                                <span class="material-symbols-outlined">visibility</span>
+                                            </button>
+                                        </div>
+                                        <div class="inline-error-msg hidden" id="signUpPasswordError" role="alert">
+                                            <span class="material-symbols-outlined error-icon">error</span>
+                                            <span id="signUpPasswordErrorText">Password must be at least 8
+                                                characters.</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Confirm Password Field -->
+                                    <div class="form-group">
+                                        <label class="form-label" for="signUpConfirmPassword">Confirm Password</label>
+                                        <div class="input-wrapper" id="signUpConfirmPasswordWrapper">
+                                            <span class="material-symbols-outlined input-icon">lock_reset</span>
+                                            <input type="password" id="signUpConfirmPassword" name="confirmPassword"
+                                                class="form-input has-toggle" placeholder="Re-enter your password"
+                                                autocomplete="new-password" required
+                                                aria-describedby="signUpConfirmPasswordError">
+                                            <button type="button" class="pwd-toggle-btn"
+                                                aria-label="Toggle password visibility"
+                                                data-target="signUpConfirmPassword">
+                                                <span class="material-symbols-outlined">visibility</span>
+                                            </button>
+                                        </div>
+                                        <div class="inline-error-msg hidden" id="signUpConfirmPasswordError"
+                                            role="alert">
+                                            <span class="material-symbols-outlined error-icon">error</span>
+                                            <span id="signUpConfirmPasswordErrorText">Passwords do not match.</span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Create Library Account Action Button -->
+                                    <button type="submit" class="submit-auth-btn" id="signUpSubmitBtn">
+                                        <span class="material-symbols-outlined">person_add</span>
+                                        <span>Create Library Account</span>
+                                    </button>
+                                </form>
+
+                                <!-- Card Footer Support Links -->
+                                <div class="auth-card-footer">
+                                    <p class="auth-help-text">
+                                        Already registered your library account?
+                                        <button type="button" class="auth-switch-link" id="linkToSignIn">Sign
+                                            In</button>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </main>
+
+    <!-- 3. COMPACT INSTITUTIONAL FOOTER -->
+    <footer class="gateway-footer">
+        <div class="gateway-footer-container">
+            <div class="footer-identity">
+                <span class="footer-dept">Department of Agricultural and Biosystems Engineering</span>
+                <span class="footer-uni">Faculty of Engineering &bull; University of Uyo, Akwa Ibom State,
+                    Nigeria</span>
+            </div>
+            <div class="footer-meta">
+                <p class="copyright">&copy; 2024 NIAESB UNIUYO CHAPTER. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="index.html">Department Home</a>
+                    <span class="sep">&bull;</span>
+                    <a href="library.html">E-Library</a>
+                    <span class="sep">&bull;</span>
+                    <a href="contact.html">Support</a>
+                    <span class="sep">&bull;</span>
+                    <a href="https://uniuyo.edu.ng/" target="_blank" rel="noopener noreferrer">Uniuyo</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 4. FORGOT PASSWORD MODAL DIALOG -->
+    <div class="forgot-modal-backdrop hidden" id="forgotModalBackdrop" role="dialog" aria-modal="true"
+        aria-labelledby="forgotModalTitle">
+        <div class="forgot-modal-dialog">
+            <button type="button" class="modal-close-btn" id="btnCloseForgotModal" aria-label="Close dialog">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="auth-card-header" style="margin-bottom: 1rem;">
+                <div class="auth-icon-badge" aria-hidden="true"
+                    style="width: 2.75rem; height: 2.75rem; margin-bottom: 0.5rem;">
+                    <span class="material-symbols-outlined" style="font-size: 1.5rem;">lock_reset</span>
+                </div>
+                <h3 class="auth-title" id="forgotModalTitle" style="font-size: 1.35rem; margin-bottom: 0.25rem;">Reset
+                    Library Password</h3>
+                <p class="auth-subtitle" style="font-size: 0.8rem;">
+                    Enter your registered student email and registration number. An institutional password recovery link
+                    will be dispatched.
+                </p>
+            </div>
+
+            <!-- Modal Alert Box -->
+            <div class="form-alert error-alert hidden" id="forgotAlert" role="alert" aria-live="polite">
+                <span class="material-symbols-outlined">error</span>
+                <div>
+                    <p class="alert-desc" id="forgotAlertMessage"></p>
+                </div>
+            </div>
+
+            <form class="auth-form" id="forgotForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="forgotEmail">Institutional Student Email</label>
+                    <div class="input-wrapper">
+                        <span class="material-symbols-outlined input-icon">mail</span>
+                        <input type="email" id="forgotEmail" class="form-input"
+                            placeholder="e.g. samuel.ekong@uniuyo.edu.ng" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="forgotReg">Registration Number</label>
+                    <div class="input-wrapper">
+                        <span class="material-symbols-outlined input-icon">badge</span>
+                        <input type="text" id="forgotReg" class="form-input" placeholder="e.g. 123/EG/AE/024 or 19/ENG/02/099"
+                            maxlength="18" required>
+                    </div>
+                </div>
+                <button type="submit" class="submit-auth-btn" id="forgotSubmitBtn">
+                    <span class="material-symbols-outlined">send</span>
+                    <span>Send Password Recovery Link</span>
+                </button>
+            </form>
+
+            <!-- Reset Password Form (Activated when user clicks password recovery link in email) -->
+            <form class="auth-form hidden" id="resetPasswordForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="resetNewPassword">New Password</label>
+                    <div class="input-wrapper" id="resetNewPasswordWrapper">
+                        <span class="material-symbols-outlined input-icon">lock</span>
+                        <input type="password" id="resetNewPassword" class="form-input has-toggle"
+                            placeholder="Enter new password (min. 6 characters)" minlength="6" required>
+                        <button type="button" class="pwd-toggle-btn" data-target="resetNewPassword"
+                            aria-label="Toggle password visibility">
+                            <span class="material-symbols-outlined">visibility</span>
+                        </button>
+                    </div>
+                    <div class="inline-error-msg hidden" id="resetNewPasswordError" role="alert">
+                        <span class="material-symbols-outlined error-icon">error</span>
+                        <span id="resetNewPasswordErrorText">Password must be at least 6 characters.</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="resetConfirmPassword">Confirm New Password</label>
+                    <div class="input-wrapper" id="resetConfirmPasswordWrapper">
+                        <span class="material-symbols-outlined input-icon">lock_reset</span>
+                        <input type="password" id="resetConfirmPassword" class="form-input has-toggle"
+                            placeholder="Re-enter new password" minlength="6" required>
+                        <button type="button" class="pwd-toggle-btn" data-target="resetConfirmPassword"
+                            aria-label="Toggle password visibility">
+                            <span class="material-symbols-outlined">visibility</span>
+                        </button>
+                    </div>
+                    <div class="inline-error-msg hidden" id="resetConfirmPasswordError" role="alert">
+                        <span class="material-symbols-outlined error-icon">error</span>
+                        <span id="resetConfirmPasswordErrorText">Passwords do not match.</span>
+                    </div>
+                </div>
+                <button type="submit" class="submit-auth-btn" id="resetSubmitBtn">
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span>Update Password</span>
+                </button>
+            </form>
+        </div>
+    </div>
+
+</body>
+
+</html>
